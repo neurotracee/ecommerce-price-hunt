@@ -1,6 +1,6 @@
 # Windows 兼容性
 
-用于 SystemPrompt 里出现 `Computer OS: Windows` 的会话。macOS / Linux 不受本文件约束。
+用于 系统提示 里出现 `运行环境为 Windows` 的会话。macOS / Linux 不受本文件约束。
 
 Windows 上 Bash 工具调用实际交给 **PowerShell** 执行，你会遇到三类问题：
 

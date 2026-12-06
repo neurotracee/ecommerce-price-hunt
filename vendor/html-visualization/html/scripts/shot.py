@@ -3325,16 +3325,16 @@ def _apply_dom_report(report, dom, console_bucket, resource_bucket, include):
                     "reason": "font_load_error",
                 })
         local_imgs = dom.get("localImages") or []
-        # 只在云电脑上报。本地电脑按 SKILL.md 就该用 assets/ 相对路径引用，
-        # 报出来等于指挥模型去做规则明确禁止的事，而且原 hint 给的修法正是云电脑那条。
-        # 判据与 SKILL.md 的运行环境判定保持一致：Windows / Mac → 本地电脑，其余 → 云电脑。
+        # 只在远程工作区上报。本地文件系统按 SKILL.md 就该用 assets/ 相对路径引用，
+        # 报出来等于指挥模型去做规则明确禁止的事，而且原 hint 给的修法正是远程工作区那条。
+        # 判据与 SKILL.md 的运行环境判定保持一致：Windows / Mac → 本地文件系统，其余 → 远程工作区。
         if local_imgs and platform.system() not in ("Darwin", "Windows"):
             report["localImageWarnings"] = local_imgs
             report["localImageHint"] = (
-                "含义：页面里存在 file:// 本地图片引用。云电脑交付的 HTML 不能包含文件系统引用。"
+                "含义：页面里存在 file:// 本地图片引用。远程工作区交付的 HTML 不能包含文件系统引用。"
                 " | 修法：把图片编码成 base64 data URI 直接写进 <img src>（零外部依赖、"
                 "永不过期，仍是单文件自包含）；图片文件本身保留在 assets/ 里不要删。"
-                " | 豁免：本地电脑（Computer OS 为 Windows / Mac）不报此项——那里用 assets/"
+                " | 豁免：本地文件系统（运行环境 为 Windows / Mac）不报此项——那里用 assets/"
                 " 相对路径引用是规定做法。本规则只匹配 file://，http(s)/data URI 都不会报。"
             )
         stretched = dom.get("stretchedImages") or []
@@ -3964,7 +3964,7 @@ def _launch_chromium(p, explicit_exec):
         raise RuntimeError(
             f"chromium 启动失败，且未找到可用的 fallback 可执行文件。\n"
             f"原始错误：{first_err}\n"
-            "在云电脑（Linux VM）里可尝试 `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright playwright install chromium` "
+            "在远程工作区（Linux VM）里可尝试 `PLAYWRIGHT_BROWSERS_PATH=$HOME/.cache/ms-playwright playwright install chromium` "
             "先把 chromium 装到用户目录，再重跑本脚本。"
         )
 
@@ -6005,9 +6005,9 @@ def _emit_publish_broken_assets(result: dict, src: str):
                 if key:
                     entry(key)["runtime"] = True
 
-    # L3：assets/ 目录里的图片文件。**仅本地电脑（macOS / Windows）执行**——
+    # L3：assets/ 目录里的图片文件。**仅本地文件系统（macOS / Windows）执行**——
     # 这一层的唯一产出是 unreferenced-file（磁盘上有、源码和运行时都没引用），只在
-    # 「图片用相对路径引用」的本地模式下成立。云电脑（Linux）图片内联为 base64 data URI，
+    # 「图片用相对路径引用」的本地模式下成立。远程工作区（Linux）图片内联为 base64 data URI，
     # HTML 不再引用 assets/ 路径，原图按 SKILL.md 要求保留、必然「未被引用」，
     # 在那儿扫这一层等于对每个带图产物都误报一次，还会诱导模型删掉不该删的原图。
     # 另外三种 reason（js-literal / js-concat / non-src-attr）不依赖本层，两端照常检测。
@@ -6069,9 +6069,9 @@ def _emit_publish_broken_assets(result: dict, src: str):
         " | severity=warning（reason=unreferenced-file）是提醒不是错误：`assets/` 里有这个文件，"
         "但源码和运行时都没引用到它。可能是没用上的多余素材（删掉即可），"
         "也可能是路径拼接且当前视口没渲染到的图（那就是会裂的，按 error 处理）。"
-        "**这一条只在本地电脑（macOS / Windows）检测**——云电脑图片内联为 data URI、"
+        "**这一条只在本地文件系统（macOS / Windows）检测**——远程工作区图片内联为 data URI、"
         "HTML 不再引用 `assets/` 路径，原图本就该保留且不被引用，"
-        "在那儿报是纯误报，所以直接不报；**别因为这条去删云电脑上的原图**。"
+        "在那儿报是纯误报，所以直接不报；**别因为这条去删远程工作区上的原图**。"
         "自行判断，别的规则不受它影响。"
     )
 

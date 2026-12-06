@@ -1,6 +1,6 @@
-# 工具契约与能力检查
+﻿# 工具契约与能力检查
 
-仅在工具存在性、renderer 能力、原图 URL 或事实核验权限不明确时读取。
+仅在工具存在性、内嵌 HTML 能力、原图 URL 或事实核验权限不明确时读取。
 
 ## 原则
 
@@ -25,9 +25,9 @@
 
 普通精确数据图使用原生 `echarts` option，不套 HTML。只有自定义交互确实需要 DOM 或多视图联动时，才在 renderer 中嵌入图表库。
 
-## renderer
+## 内嵌 HTML / renderer
 
-HTML renderer 是回复内嵌展示能力，不是附件生成工具。若当前端不支持 renderer，按以下顺序降级：
+内嵌 HTML 是回复内嵌展示能力，不是附件生成工具。若当前端不支持内嵌 HTML，按以下顺序降级：
 
 1. 交互 HTML/SVG 改为静态 HTML/SVG。
 2. 外部库改为纯 HTML/SVG/Canvas。
@@ -45,3 +45,4 @@ HTML renderer 是回复内嵌展示能力，不是附件生成工具。若当前
 仅在路由选中 `generated_illustration` 时调用图片生成工具，先按 `mode-generated-illustration.md` 读取完整分支规范。工具名、参考图、尺寸、批量和模型版本参数均以当前 schema 为准，具体示例见 `generated-tool-contracts.md`。
 
 生成后检查可见文字、构图、事实和参考图特征；无法读取结果时不声称已完成视觉检查。部分失败只重试失败项，每项最多重试一次；仍失败时保留文字，或在结构可靠时改用静态 HTML/SVG。
+

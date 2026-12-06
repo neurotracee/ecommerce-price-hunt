@@ -4,7 +4,7 @@
 
 这是一道机箱风道题（对应 `image-overlay-gold-process.md` 那份 process）的**最终回复全文**。注意它的形状（=你要交付的目标）：
 
-- ✅ **按此顺序**：讲解正文 → 最终答案（方案表格 + 细节）→ 收尾**一句自然衔接**（"我把…都标在图上了，照着看更直观"）→ **末尾**一张 ` ```html type="renderer" ` 可视化。**先把方案讲完、给出答案，可视化放最后**——用户不必等图形生成就能先读到结论，可视化作为佐证附在末尾。
+- ✅ **按此顺序**：讲解正文 → 最终答案（方案表格 + 细节）→ 收尾**一句自然衔接**（"我把…都标在图上了，照着看更直观"）→ **末尾**一张 ` ```html ` 可视化。**先把方案讲完、给出答案，可视化放最后**——用户不必等图形生成就能先读到结论，可视化作为佐证附在末尾。
 - ✅ process 的四条证据（bbox_zoom 进风区 + path_grow 气流路径 + node_walk 排风方向 + count_pop 出风位）**合并进同一张图**，不是四张。
 - ✅ 可视化是**自己手写**的 freehand 代码：内嵌 process JSON（step 只有 `type`+`coords`，coord 只有 `kind`/坐标/`label`，**无 color**）+ 自写 JS——**自己按语义挑配色**（进风/气流=靛灰蓝、出风=红褐、区域=墨绿）、按 §B 百分比/viewBox 把 0~999 画到画面、配图例与 hover + click/tap + 键盘双向联动。
 - ✅ **无畸变写法**：圆点 `dot()`、字幕 `pill()` 全是 `.layer` 里的 HTML `<div>`（百分比定位，圆是正圆、字不拉伸）；`.lines` 这个 `preserveAspectRatio="none"` 的 SVG **只画 `<line>`/`<path>`/`<rect>`**（带 `non-scaling-stroke`，node_walk 用 `<marker>` 画真箭头头），里面**没有任何 `<circle>`/`<text>`**——这是不让点/字被拉伸的关键。
@@ -50,7 +50,7 @@
 优先在**底部加装进风扇**直吹显卡底部——这是当前配置下进风最薄弱的环节，加强进风比加出风收益更大。
 结合你机箱的实际布局，我把进风口、气流走向和几处关键出风位都标在图上了，照着看更直观。
 
-```html type="renderer"
+```html
 <html style="margin:0;padding:0;">
 <title>机箱风道与进出风标注</title>
 <div style="background:transparent;width:100%;">

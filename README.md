@@ -64,10 +64,10 @@
 
 **不用 clone 仓库，不用敲命令，也不用在本页翻上翻下找说明。**
 
-**第 1 步｜直接把压缩包下载下来**（技能安装包 `ecommerce-price-hunt-v1.4.0.zip`）：
+**第 1 步｜直接把压缩包下载下来**（技能安装包 `ecommerce-price-hunt-v1.5.0.zip`）：
 
-- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
-- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
+- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
 
 **第 2 步｜把 zip 交给 DSH**：最稳的是把上面下载到的**文件本身**直接拖进对话框，或作为附件上传；也可以把下载链接发给它、让它自己取（见下方说明）。
 
@@ -360,9 +360,9 @@ Full terms, copy-paste attribution blocks and "where the notice counts": see [`N
 
 **No cloning, no terminal commands, no jumping up and down this page.**
 
-1. **Download the zip** (`ecommerce-price-hunt-v1.4.0.zip`):
-   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
-   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
+1. **Download the zip** (`ecommerce-price-hunt-v1.5.0.zip`):
+   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
 2. **Hand the zip to DSH** — the safest route is to drag the **file** you just downloaded into the chat, or attach it; alternatively paste the download link and let it fetch the file (see the note below).
    > 💡 **Both routes work: downloading by hand is the safer bet, pasting the link is worth a try.**
    > - **Recommended:** download the zip yourself and send the **file** (drag it in, or attach it).

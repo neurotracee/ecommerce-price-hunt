@@ -1,4 +1,4 @@
-# v1.4.0 · ecommerce-price-hunt
+# v1.5.0 · ecommerce-price-hunt
 
 **中文** | [English](#english)
 
@@ -6,15 +6,16 @@
 > 上游原仓库：<https://github.com/ccch1mneyyy/dsh-go/>
 > 本项目**不是** DSH go 的官方组件，不隶属于上游项目，也不包含、不复制上游的任何代码；独立发布、独立授权。
 
-## 本次发布：HTML 报告改为「随包技能驱动」，不再依赖宿主
+## 本次发布：随包 HTML / 可视化技能通用化（去字节 / 豆包依赖）
 
-- **两个可视化 / HTML 技能随包内置**（`vendor/`）：`answer-visualization-preference`（出图形态与设计语言）与 `HTML & Visualization`（单页 HTML + `scripts/shot.py` 双屏自检 + 图表/图解路由）。换机器、换宿主都能直接跑，不再要求宿主自带 html 技能。
-- **`SKILL.md` 明确硬要求**：写 HTML 前**必须同时完整读** `vendor/answer-visualization-preference/SKILL.md` 与 `vendor/html-visualization/html/SKILL.md`；报告含图表/图解时再加读 `vendor/html-visualization/ai-visualization/SKILL.md`（按需，不预读，省 token）。
-- **只用相对路径**：一律 `vendor/...`；**严禁写死** `C://Users//...`、`%LOCALAPPDATA%\...`、`~/.dsh/skills/...`、`/mnt/...` 这类环境专属路径（每台机器都不同，写死必然找不到）。
-- **平台定位：安卓优先**。本技能主要给 DSH go / DeepSeek Harness 的**安卓手机端**用（无障碍读屏 + 手机浏览器）；Windows / macOS / Linux **兼容保留**，能用但不是主场景。设备相关判断（视口、截图、路径）一律先按安卓取。
-- **备用方法（跨系统通用）**：探测命令拿不到时，先用命令查出设备的**品牌与型号**（安卓 `getprop ro.product.brand` + `getprop ro.product.model`；Windows `wmic csproduct get vendor,name`；macOS `system_profiler SPHardwareDataType`；Linux `cat /sys/class/dmi/id/product_name`），再**联网搜索**该型号的屏幕规格（分辨率 / 尺寸 / 系统缩放），换算成逻辑分辨率后定视口。
-- 双屏自检命令改为随包脚本：`python3 vendor/html-visualization/html/scripts/shot.py <报告>.html --desktop <桌面宽>x<桌面高> --mobile <手机宽>x<手机高>`，要求 `error=0`、横向溢出 0；**视口尺寸现场探测、安卓优先**（`adb shell wm size` + `wm density` 换算逻辑分辨率 → 桌面屏幕 / 机型资料 → 保守缺省并在「局限」注明），不写死任何比例或像素。**安卓端一般跑不了 Playwright**，改用真机自检（本地起 `python3 -m http.server` 打开报告，竖屏 + 横屏/桌面版各看一遍，`adb exec-out screencap -p` 留证）；桌面/服务器有 Playwright 才跑脚本。
-- `vendor/` 内容为上游技能**原样副本**（仅目录改名），**版权归原作者**，本项目 CC BY-SA 4.0 / MIT **不覆盖** `vendor/`；不要就地修改，要改就改上游再重新打包。
+- **随包技能升级为通用化版本**（`vendor/html-visualization/html/` 与 `vendor/html-visualization/ai-visualization/`）：移除 `doubao-html`、`present_files`、`云电脑 / 本地电脑`、`Computer OS`、`type="renderer"` 等厂商 / 宿主私有约定，任何 Agent 都能按能力名调用。
+- **文件交付统一用能力占位名 `deliver_files`**：当前宿主若有等价的文件卡片 / 附件 / 下载链接能力就替换；没有就**直接在回复里给出文件路径**，不猜测私有接口。
+- **可视化输出改为独立 `.html` 文件**，或宿主支持时的通用内嵌 HTML 块；不再强制某一种平台私有渲染标记。
+- **文件清单不变**：`html` 16 个文件、`ai-visualization` 29 个文件；`ai-visualization` 的技能内部 `name` 为 `visualization`，目录名保持稳定，仓库内全部 `vendor/...` 相对路径与 `scripts/validate.py` 校验不受影响。
+- `vendor/answer-visualization-preference/SKILL.md` 只同步交付措辞（`present_files` → `deliver_files`）；`vendor/README.md` 更新「通用化副本」的维护方式、映射与许可边界。
+- **项目独有能力全部保留**：比价流程、药品专项、平台实录（含**抖音商城**等真实被比价平台）、报告章节与自检、HTML 骨架、`scripts/`、授权与免责声明。「抖音商城」属于业务事实，不是字节 / 豆包技能依赖，不删除。
+- **仍然只用相对路径**：一律 `vendor/...`；**严禁写死** `C://Users//...`、`%LOCALAPPDATA%\...`、`~/.dsh/skills/...`、`/mnt/...` 这类环境专属路径。
+- **平台定位与自检不变**：安卓优先；视口现场探测，不照抄固定尺寸；双屏自检仍用 `vendor/html-visualization/html/scripts/shot.py`，安卓端跑不了 Playwright 时按技能内降级方式真机自检。
 - `vendor/` 缺失时（有人只拷了 `SKILL.md`）：如实说明「缺少随包可视化技能」，降级到 `references/report-spec.md`，**不得假装读过**。
 - 比价方法、药品专项、用途限制、硬规则、版本自检与安全边界**全部保持不变**。
 
@@ -60,9 +61,9 @@ https://gitee.com/bio234/ecommerce-price-hunt
 
 **不用 clone 仓库，不用敲命令，也不用翻到别的页面或章节找说明。**
 
-1. **直接把压缩包下载下来**（`ecommerce-price-hunt-v1.4.0.zip`）：
-   - GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
-   - Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
+1. **直接把压缩包下载下来**（`ecommerce-price-hunt-v1.5.0.zip`）：
+   - GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+   - Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
 2. **把 zip 交给 DSH**：最稳的是把下载到的文件本身拖进对话框或作为附件上传；也可以直接把下载链接发给它、让它自己去取。
    能不能顺利取到**取决于宿主能力和网络环境**（登录墙、跳转中转页、限流、人机验证都可能卡住，反复重试会白花时间与 token），卡住了就停下改手动下载——因人而异，不做一刀切。
 3. 对它说这一句（可直接复制）：
@@ -109,21 +110,22 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 
 # English
 
-[中文](#v130--ecommerce-price-hunt) | **English**
+[中文](#v150--ecommerce-price-hunt) | **English**
 
 > **This is an open-source project for an ancillary feature built for [DSH go](https://github.com/ccch1mneyyy/dsh-go/).**
 > Upstream repository: <https://github.com/ccch1mneyyy/dsh-go/>
 > This is **not** an official DSH go component, is not affiliated with the upstream project, and contains or copies **no upstream code**. Independently published, independently licensed.
 
-## This release: HTML reports are now driven by bundled skills, no host dependency
+## This release: bundled HTML / visualisation skills are now vendor-neutral (no ByteDance / Doubao coupling)
 
-- **Both visualisation / HTML skills now ship inside the package** (`vendor/`): `answer-visualization-preference` (whether to visualise, and how) and `HTML & Visualization` (single-page HTML + `scripts/shot.py` dual-screen self-check + chart routing). It runs on any machine and any host — a host-provided html skill is no longer required.
-- **Hard requirement in `SKILL.md`**: before writing any HTML you must read **both** `vendor/answer-visualization-preference/SKILL.md` and `vendor/html-visualization/html/SKILL.md`; when the report contains charts or diagrams, additionally read `vendor/html-visualization/ai-visualization/SKILL.md` (on demand only, to save tokens).
-- **Relative paths only**: always `vendor/...`. Never hard-code machine-specific paths such as `C://Users//...`, `%LOCALAPPDATA%\...`, `~/.dsh/skills/...` or `/mnt/...` — they differ per machine and will simply not resolve.
-- **Platform: Android first.** This Skill is primarily built for the **Android side of DSH go / DeepSeek Harness** (accessibility screen reading + the phone browser); Windows / macOS / Linux are **kept as compatible fallbacks** — usable, but not the main scenario. Anything device-dependent (viewports, screenshots, paths) is resolved Android-first.
-- **Fallback method (cross-platform)**: when the probing commands fail, query the device **brand and model** first (Android `getprop ro.product.brand` + `ro.product.model`; Windows `wmic csproduct get vendor,name`; macOS `system_profiler SPHardwareDataType`; Linux `cat /sys/class/dmi/id/product_name`), then **look up that model's screen specs online** (resolution / size / scaling) and convert to logical resolution before picking the viewport.
-- The dual-screen check now uses the bundled script: `python3 vendor/html-visualization/html/scripts/shot.py <report>.html --desktop <WxH> --mobile <WxH>`, expecting `error=0` and zero horizontal overflow. **Viewports are probed from the real device, Android first** (`adb shell wm size` + `wm density` → logical size; then the desktop display or the model's specs; only then conservative defaults, flagged under "limitations") — never hard-code a ratio or a pixel size. **Android generally cannot run Playwright**, so use on-device checks instead: serve the report with `python3 -m http.server`, open it in the phone browser, inspect once in portrait and once in landscape/desktop mode, and keep proof via `adb exec-out screencap -p`.
-- `vendor/` holds **unmodified copies** of the upstream skills (directory names only were changed); **copyright stays with their authors** and this project's CC BY-SA 4.0 / MIT does **not** cover `vendor/`. Do not edit in place — change the upstream and repackage.
+- **The bundled skills are upgraded to vendor-neutral versions** (`vendor/html-visualization/html/` and `vendor/html-visualization/ai-visualization/`): removed `doubao-html`, `present_files`, `云电脑 / 本地电脑`, `Computer OS`, `type="renderer"` and other vendor- or host-specific conventions, so any Agent can call them by capability name.
+- **File delivery now uses the capability placeholder `deliver_files`**: if the current host offers an equivalent file-card / attachment / download-link capability, use that; otherwise **give the file path directly in the reply**. Never guess a private interface.
+- **Visualisation output is a standalone `.html` file**, or a generic inline HTML block when the host supports it; no platform-specific renderer marker is required.
+- **The file inventory is unchanged**: 16 files under `html/` and 29 under `ai-visualization/`. The skill inside `ai-visualization` declares `name: visualization`, while its directory name stays stable so every `vendor/...` relative path and the `scripts/validate.py` checks keep working.
+- `vendor/answer-visualization-preference/SKILL.md` only aligns the delivery wording (`present_files` → `deliver_files`); `vendor/README.md` now documents the maintenance model, mapping and licence boundary for these vendor-neutral copies.
+- **All project-specific value is preserved**: comparison flow, medicine gate, platform playbooks (including real comparison platforms such as **Douyin Mall**), report sections and self-checks, the HTML skeleton, `scripts/`, licences and disclaimers. "Douyin Mall" is a business fact and a real comparison target, not a ByteDance / Doubao skill dependency, so it stays.
+- **Relative paths only**: always `vendor/...`. Never hard-code machine-specific paths such as `C://Users//...`, `%LOCALAPPDATA%\...`, `~/.dsh/skills/...` or `/mnt/...`.
+- **Platform positioning and self-checks are unchanged**: Android first; viewports are probed from the real device rather than copied from fixed sizes; the dual-screen check still uses `vendor/html-visualization/html/scripts/shot.py`, with the skill's on-device fallback when Playwright is unavailable on Android.
 - If `vendor/` is missing (someone copied only `SKILL.md`), say so plainly, fall back to `references/report-spec.md`, and **never pretend to have read it**.
 - The comparison method, medicine gate, usage restrictions, hard rules, version self-check and safety boundary are **unchanged**.
 
@@ -167,9 +169,9 @@ https://gitee.com/bio234/ecommerce-price-hunt
 
 ## Install: download the zip → hand it to DSH → one sentence
 
-1. **Download the zip** (`ecommerce-price-hunt-v1.4.0.zip`):
-   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
-   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.4.0/ecommerce-price-hunt-v1.4.0.zip>
+1. **Download the zip** (`ecommerce-price-hunt-v1.5.0.zip`):
+   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
 2. **Hand the zip to DSH** — the safest route is to drag the downloaded file into the chat or attach it; you can also paste the download link and let it fetch the file.
    Whether that works **depends on the host and the network** (login walls, redirect interstitials, rate limits and human-verification checks can all stall it, and retries then burn time and tokens). If it stalls, stop and download manually — it varies, so no blanket rule.
 3. Say this one line:

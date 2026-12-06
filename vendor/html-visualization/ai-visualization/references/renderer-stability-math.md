@@ -40,7 +40,7 @@
 
 ## 八、数学公式约束
 
-**静态公式**：用 MathJax，CDN 置于 ` ```html type="renderer" ` 内部。
+**静态公式**：用 MathJax，CDN 置于 ` ```html ` 内部。
 
 **动态公式**（JS 实时更新）：严禁 LaTeX（iframe 隔离+innerHTML 不触发重排），改用 Unicode：
 

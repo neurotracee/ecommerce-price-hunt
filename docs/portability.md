@@ -45,7 +45,8 @@
 
 - 必读：`vendor/answer-visualization-preference/SKILL.md`、`vendor/html-visualization/html/SKILL.md`；
 - 按需：`vendor/html-visualization/ai-visualization/SKILL.md`（命中图表/图解分支时）；
-- 自检脚本：`vendor/html-visualization/html/scripts/shot.py`（相对路径调用）。
+- 自检脚本：`vendor/html-visualization/html/scripts/shot.py`（相对路径调用）；
+- 随包技能为**通用化版本**：不绑定字节 / 豆包或任何宿主，文件交付用能力占位名 `deliver_files`（当前环境没有等价能力时，直接在回复里给出文件路径）。
 
 宿主自带 HTML 技能（DSH go 的 `html` 等）仍然可以叠加使用，但**不再是前提**。`vendor/` 缺失（有人只拷了 `SKILL.md`）时的降级做法：
 
