@@ -6,11 +6,11 @@
 
 ## [1.5.0] - 2026-12-06
 
-**维护版本：随包 HTML / 可视化技能通用化，去掉字节 / 豆包专属约定；比价方法不变。**
+**维护版本：随包 HTML / 可视化技能通用化，去掉厂商专属约定；比价方法不变。**
 
 ### 升级 · 随包可视化技能（`vendor/`）
 
-- `vendor/html-visualization/html/` 与 `vendor/html-visualization/ai-visualization/` 同步为**通用化版本**：移除 `doubao-html`、`present_files`、`云电脑 / 本地电脑`、`Computer OS`、`type="renderer"` 等厂商或宿主私有约定。
+- `vendor/html-visualization/html/` 与 `vendor/html-visualization/ai-visualization/` 同步为**通用化版本**：移除 `present_files`、云端 / 本地环境切换、`Computer OS`、`type="renderer"` 等厂商或宿主私有约定。
 - 文件交付统一改为能力占位名 **`deliver_files`**：宿主有等价的文件卡片 / 附件 / 下载链接能力就替换；没有就在回复里直接给文件路径，不猜私有接口。
 - 可视化输出改为**独立 `.html` 文件**，或宿主支持时的通用内嵌 HTML 块；不再要求某一平台私有的渲染标记。
 - 技能文件清单与 v1.4.0 一致（`html` 16 个文件、`ai-visualization` 29 个文件），仅内容通用化；`ai-visualization` 的技能内部 `name` 为 `visualization`，目录名保持不变，仓库内全部 `vendor/...` 相对路径与 `scripts/validate.py` 校验不受影响。
@@ -20,7 +20,7 @@
 ### 保留 · 本项目独有内容
 
 - 比价流程、药品专项、平台实录（京东 / 拼多多 / 淘宝 / **抖音商城** / 快手 / 美团买药等真实被比价平台）、报告章节与双屏自检、`assets/report-skeleton.html`、`scripts/`、授权与免责声明全部保留。
-- 「抖音商城」等平台名属于业务事实与比价范围，不是字节 / 豆包技能依赖，不随本次去品牌化删除。
+- 「抖音商城」等平台名属于业务事实与比价范围，不随本次维护删除。
 - `references/report-spec.md`、`docs/portability.md` 等对随包技能的引用仍使用稳定的 `vendor/...` 相对路径，无需改动。
 
 ### 同步修订

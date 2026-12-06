@@ -6,14 +6,14 @@
 > 上游原仓库：<https://github.com/ccch1mneyyy/dsh-go/>
 > 本项目**不是** DSH go 的官方组件，不隶属于上游项目，也不包含、不复制上游的任何代码；独立发布、独立授权。
 
-## 本次发布：随包 HTML / 可视化技能通用化（去字节 / 豆包依赖）
+## 本次发布：维护升级与已知问题修复
 
-- **随包技能升级为通用化版本**（`vendor/html-visualization/html/` 与 `vendor/html-visualization/ai-visualization/`）：移除 `doubao-html`、`present_files`、`云电脑 / 本地电脑`、`Computer OS`、`type="renderer"` 等厂商 / 宿主私有约定，任何 Agent 都能按能力名调用。
+- **随包技能升级为通用化版本**（`vendor/html-visualization/html/` 与 `vendor/html-visualization/ai-visualization/`）：移除 `present_files`、云端 / 本地环境切换、`Computer OS`、`type="renderer"` 等厂商 / 宿主私有约定，任何 Agent 都能按能力名调用。
 - **文件交付统一用能力占位名 `deliver_files`**：当前宿主若有等价的文件卡片 / 附件 / 下载链接能力就替换；没有就**直接在回复里给出文件路径**，不猜测私有接口。
 - **可视化输出改为独立 `.html` 文件**，或宿主支持时的通用内嵌 HTML 块；不再强制某一种平台私有渲染标记。
 - **文件清单不变**：`html` 16 个文件、`ai-visualization` 29 个文件；`ai-visualization` 的技能内部 `name` 为 `visualization`，目录名保持稳定，仓库内全部 `vendor/...` 相对路径与 `scripts/validate.py` 校验不受影响。
 - `vendor/answer-visualization-preference/SKILL.md` 只同步交付措辞（`present_files` → `deliver_files`）；`vendor/README.md` 更新「通用化副本」的维护方式、映射与许可边界。
-- **项目独有能力全部保留**：比价流程、药品专项、平台实录（含**抖音商城**等真实被比价平台）、报告章节与自检、HTML 骨架、`scripts/`、授权与免责声明。「抖音商城」属于业务事实，不是字节 / 豆包技能依赖，不删除。
+- **项目独有能力全部保留**：比价流程、药品专项、平台实录（含**抖音商城**等真实被比价平台）、报告章节与自检、HTML 骨架、`scripts/`、授权与免责声明；「抖音商城」属于业务事实与比价范围，不删除。
 - **仍然只用相对路径**：一律 `vendor/...`；**严禁写死** `C://Users//...`、`%LOCALAPPDATA%\...`、`~/.dsh/skills/...`、`/mnt/...` 这类环境专属路径。
 - **平台定位与自检不变**：安卓优先；视口现场探测，不照抄固定尺寸；双屏自检仍用 `vendor/html-visualization/html/scripts/shot.py`，安卓端跑不了 Playwright 时按技能内降级方式真机自检。
 - `vendor/` 缺失时（有人只拷了 `SKILL.md`）：如实说明「缺少随包可视化技能」，降级到 `references/report-spec.md`，**不得假装读过**。
@@ -116,14 +116,14 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 > Upstream repository: <https://github.com/ccch1mneyyy/dsh-go/>
 > This is **not** an official DSH go component, is not affiliated with the upstream project, and contains or copies **no upstream code**. Independently published, independently licensed.
 
-## This release: bundled HTML / visualisation skills are now vendor-neutral (no ByteDance / Doubao coupling)
+## This release: maintenance upgrade and known-issue fixes
 
-- **The bundled skills are upgraded to vendor-neutral versions** (`vendor/html-visualization/html/` and `vendor/html-visualization/ai-visualization/`): removed `doubao-html`, `present_files`, `云电脑 / 本地电脑`, `Computer OS`, `type="renderer"` and other vendor- or host-specific conventions, so any Agent can call them by capability name.
+- **The bundled skills are upgraded to vendor-neutral versions** (`vendor/html-visualization/html/` and `vendor/html-visualization/ai-visualization/`): removed `present_files`, cloud/local environment switching, `Computer OS`, `type="renderer"` and other vendor- or host-specific conventions, so any Agent can call them by capability name.
 - **File delivery now uses the capability placeholder `deliver_files`**: if the current host offers an equivalent file-card / attachment / download-link capability, use that; otherwise **give the file path directly in the reply**. Never guess a private interface.
 - **Visualisation output is a standalone `.html` file**, or a generic inline HTML block when the host supports it; no platform-specific renderer marker is required.
 - **The file inventory is unchanged**: 16 files under `html/` and 29 under `ai-visualization/`. The skill inside `ai-visualization` declares `name: visualization`, while its directory name stays stable so every `vendor/...` relative path and the `scripts/validate.py` checks keep working.
 - `vendor/answer-visualization-preference/SKILL.md` only aligns the delivery wording (`present_files` → `deliver_files`); `vendor/README.md` now documents the maintenance model, mapping and licence boundary for these vendor-neutral copies.
-- **All project-specific value is preserved**: comparison flow, medicine gate, platform playbooks (including real comparison platforms such as **Douyin Mall**), report sections and self-checks, the HTML skeleton, `scripts/`, licences and disclaimers. "Douyin Mall" is a business fact and a real comparison target, not a ByteDance / Doubao skill dependency, so it stays.
+- **All project-specific value is preserved**: comparison flow, medicine gate, platform playbooks (including real comparison platforms such as **Douyin Mall**), report sections and self-checks, the HTML skeleton, `scripts/`, licences and disclaimers. "Douyin Mall" is a business fact and a real comparison target, not a vendor-specific skill dependency, so it stays.
 - **Relative paths only**: always `vendor/...`. Never hard-code machine-specific paths such as `C://Users//...`, `%LOCALAPPDATA%\...`, `~/.dsh/skills/...` or `/mnt/...`.
 - **Platform positioning and self-checks are unchanged**: Android first; viewports are probed from the real device rather than copied from fixed sizes; the dual-screen check still uses `vendor/html-visualization/html/scripts/shot.py`, with the skill's on-device fallback when Playwright is unavailable on Android.
 - If `vendor/` is missing (someone copied only `SKILL.md`), say so plainly, fall back to `references/report-spec.md`, and **never pretend to have read it**.
