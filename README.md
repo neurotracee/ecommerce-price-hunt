@@ -162,7 +162,7 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 
 > **报告排版不依赖宿主**：HTML 与可视化能力已**随包内置**在 `vendor/` 里（`answer-visualization-preference` 与 `HTML & Visualization` 两个技能），写 HTML 前必须用**相对路径**同时读这两个技能；图表分支再按需读第三个（`ai-visualization`）。换机器、换宿主都能直接跑，不写死任何绝对路径。详见 [`vendor/README.md`](vendor/README.md)。
 > **设计类补充技能**（`vendor/anthropic/`：主题配色、生成艺术、静态海报、复杂交互页面）**按需读**，出现对应需求才读；原文针对特定 Agent 宿主专调过，措辞一律以实际环境能力为准，**不得假装能做到**。先看 [`vendor/anthropic/README.md`](vendor/anthropic/README.md)。
-> **这几份来自 Anthropic 开源的技能**（<https://github.com/anthropics/skills>，Apache-2.0）：取自其中文翻译版，并按本项目做了微调——去掉了宿主专调措辞与原品牌视觉约束，加了「随包适配说明」和跨平台说明。
+> **这几份来自 Anthropic 开源的技能**（<https://github.com/anthropics/skills>，Apache-2.0），取自其中文翻译版并按本项目微调；具体改了什么见 [RELEASE_NOTES.md](RELEASE_NOTES.md) 的 1.5.1。
 
 ## 前置条件
 
@@ -445,7 +445,7 @@ For other hosts (Claude Code, WorkBuddy, custom harnesses), follow their own ski
 
 > **Report layout does not depend on the host**: the HTML and visualisation skills are **bundled** under `vendor/` (`answer-visualization-preference` and `HTML & Visualization`). Before writing any HTML you must read both of them, **using relative paths only**; the chart/graphic branch additionally loads the third one (`ai-visualization`) on demand. Nothing is hard-coded to a machine-specific absolute path. See [`vendor/README.md`](vendor/README.md).
 > **Bundled design skills** under `vendor/anthropic/` (themes, generative art, static posters, complex interactive pages) are **read on demand** only; their originals were tuned for a specific Agent host, so that wording is governed by what the current environment can really do — **never pretend it worked**. Start with [`vendor/anthropic/README.md`](vendor/anthropic/README.md).
-> **These come from Anthropic's open-source skills** (<https://github.com/anthropics/skills>, Apache-2.0): taken from the Chinese translation and lightly adapted for this project — host-specific wording and original branding constraints removed, a bundled-adaptation notice and cross-platform notes added.
+> **These come from Anthropic's open-source skills** (<https://github.com/anthropics/skills>, Apache-2.0), via the Chinese translation and lightly adapted for this project; see v1.5.1 in [RELEASE_NOTES.md](RELEASE_NOTES.md) for exactly what changed.
 
 ## Layout
 
