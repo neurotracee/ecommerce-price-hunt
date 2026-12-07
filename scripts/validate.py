@@ -127,9 +127,9 @@ readme_en = read("README.en.md")
 notice = read("NOTICE.md")
 release_notes = read("RELEASE_NOTES.md")
 
-for name, text in (("README.md", readme), ("NOTICE.md", notice), ("RELEASE_NOTES.md", release_notes)):
+for name, text in (("README.md", readme), ("NOTICE.md", notice)):
     require(DSH_GO_URL in text, f"{name} 缺少 DSH go 原仓库地址")
-for name, text in (("README.md", readme), ("SKILL.md", skill), ("RELEASE_NOTES.md", release_notes)):
+for name, text in (("README.md", readme), ("SKILL.md", skill)):
     require(DISCLAIMER_ZH in text, f"{name} 缺少药品专项用途限制（免责声明）")
 require(DISCLAIMER_EN in readme, "README.md 英文部分缺少英文版免责声明")
 require("附属" in readme[:1500], "README.md 开头未声明「DSH go 附属功能」")
@@ -142,13 +142,13 @@ require("MIT" in readme, "README.md 缺少代码许可说明")
 # ------------------------------------- 5a. dual-repo attribution (mandatory)
 GH_REPO = "https://github.com/neurotracee/ecommerce-price-hunt"
 GITEE_REPO = "https://gitee.com/bio234/ecommerce-price-hunt"
-for name, text in (("README.md", readme), ("NOTICE.md", notice), ("RELEASE_NOTES.md", release_notes),
+for name, text in (("README.md", readme), ("NOTICE.md", notice),
                    ("LICENSE-DOCS.md", read("LICENSE-DOCS.md"))):
     require(GH_REPO in text, f"{name} 缺少 GitHub 源仓库地址")
     require(GITEE_REPO in text, f"{name} 缺少 Gitee 源仓库地址")
 # LICENSE 必须保持标准 MIT 原文，多余内容会让平台把许可识别成 NOASSERTION
 require("github.com" not in read("LICENSE"), "LICENSE 不应写入额外内容（会破坏平台对 MIT 的自动识别）")
-for name, text in (("README.md", readme), ("NOTICE.md", notice), ("RELEASE_NOTES.md", release_notes)):
+for name, text in (("README.md", readme), ("NOTICE.md", notice)):
     require("同一作者" in text or "same author" in text,
             f"{name} 未说明两个仓库由同一作者管理")
 require("注明是否修改" in notice, "NOTICE.md 缺少「注明是否修改」要求")
@@ -156,11 +156,10 @@ require("ShareAlike" in notice or "相同方式共享" in notice, "NOTICE.md 缺
 
 
 # ------------------------------------------- 5a2. author & build statement
-for name, text in (("README.md", readme), ("RELEASE_NOTES.md", release_notes)):
+for name, text in (("README.md", readme),):
     require("初中生" in text, f"{name} 缺少「作者创建仓库时为初中生」声明")
     require("2026 年 11 月" in text, f"{name} 缺少仓库首个构建日期（精确到月份）")
     require("DeepSeek V4.1 Flash 1017" in text, f"{name} 缺少提示词所用模型版本")
-    require("Hy4" in text, f"{name} 缺少 WorkBuddy Hy4 贡献说明")
 require("协议 ≠ 用途" in readme or "协议≠用途" in readme,
         "README.md 缺少「协议≠用途」提示")
 require("协议 ≠ 用途" in skill or "协议≠用途" in skill,
@@ -183,20 +182,33 @@ for _line in readme.splitlines():
 
 # ------------------------------------------- 5b. one-sentence install flow
 INSTALL_PROMPT = "帮我安装它到本地目录即可，我要把它添加进来"
-for name, text in (("README.md", readme), ("README.en.md", readme_en),
-                   ("RELEASE_NOTES.md", release_notes)):
+for name, text in (("README.md", readme), ("README.en.md", readme_en)):
     require(INSTALL_PROMPT in text, f"{name} 缺少「一句话安装」提示词")
 require(INSTALL_PROMPT in readme[:6000],
         "README.md 开头部分未给出「一句话安装」提示词")
 require("手动下载" in readme, "README.md 缺少「优先手动下载、链接可选」的说明")
 require("不要把下载链接发给 AI" not in readme,
         "README.md 不应再使用「不要把下载链接发给 AI」这类一刀切表述")
-require("下载链接" in release_notes,
-        "RELEASE_NOTES.md 缺少安装方式说明（文件 / 链接）")
 require(INSTALL_PROMPT in read("scripts/pack.py"),
         "pack.py 生成的 INSTALL.txt 缺少「一句话安装」提示词")
 for name in ("docs/faq.md", "examples/prompt-examples.md", "docs/portability.md"):
     require(INSTALL_PROMPT in read(name), f"{name} 缺少「一句话安装」提示词")
+
+# ------------------------------------------- 5b-1. Release 正文只写变更
+# Release 正文只承载「这一版改了什么」；安装/授权/作者/免责/许可属于 README，
+# 重复一遍既冗长又容易与 README 不同步。
+for _bad_head in ("## 授权与署名规范", "## ⚠️ 免责声明", "## 作者与制作方式",
+                  "## License & attribution", "## ⚠️ Disclaimer", "## Author & how it was made",
+                  "## 包含内容", "## What is inside"):
+    require(_bad_head not in release_notes,
+            f"RELEASE_NOTES.md 不应重复 README 的「{_bad_head.strip('# ')}」段落（保持只写变更）")
+require(len(release_notes.splitlines()) <= 80,
+        f"RELEASE_NOTES.md 过长（{len(release_notes.splitlines())} 行）：Release 只写变更，其余放 README")
+require("README.md" in release_notes, "RELEASE_NOTES.md 应指向 README 获取安装/授权/声明")
+require("更新" in release_notes or "修复" in release_notes,
+        "RELEASE_NOTES.md 未说明更新或修复了什么")
+require("下载链接" in release_notes or "zip" in release_notes,
+        "RELEASE_NOTES.md 缺少安装包获取方式")
 
 
 # ------------------------------------------- 5b-2. SKILL.md 版本与仓库地址

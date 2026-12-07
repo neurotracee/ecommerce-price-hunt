@@ -23,8 +23,10 @@
 ## 作者与制作方式（声明）
 
 - **作者在创建本仓库时为初中生。** 需求定义、验收标准、创意与方向均由本人提出。
+- **本项目不是腾讯 WorkBuddy 的产品，也不是它的附属项目**：WorkBuddy 只是早期参与过开源编写与仓库构建的工具环境之一，不代表本项目归属。
 - **本项目的 Skill 提示词**，由 **DSH GO 的 deepseek 作者自购 API 的 DeepSeek V4.1 Flash 1017 版**，根据作者的反馈与实际模型表现进行处理与正式优化，最终总结归纳生成。
-- **开源编写与仓库构建**：由 **腾讯 WorkBuddy 的 Hy4** 与 **DeepSeek V4.1 Flash 1017 版** 分别负责（**部分工作有具体的分工**，两个模型承担的角色不完全相同）。
+- **早期开源编写与仓库构建**：由 **腾讯 WorkBuddy 的 Hy4** 与 **DeepSeek V4.1 Flash 1017 版** 分别负责（部分工作有具体分工）。
+- **按版本记录（据实）**：**v1.5.0** 的发布文字由另一款 AI 助手（**MiniMax M4 版**）协助撰写；**自 v1.5.1 起**的维护、修订与发布文字由 **DeepSeek V4.1 Flash 1017 版**负责。作者本人对所有内容做最终取舍与负责。
 - **作者本人负责**：指令下达、过程监督、结果反馈，以及提供创意想法与最终取舍。
 - **仓库首个构建日期：2026 年 11 月。**
 
@@ -160,6 +162,7 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 
 > **报告排版不依赖宿主**：HTML 与可视化能力已**随包内置**在 `vendor/` 里（`answer-visualization-preference` 与 `HTML & Visualization` 两个技能），写 HTML 前必须用**相对路径**同时读这两个技能；图表分支再按需读第三个（`ai-visualization`）。换机器、换宿主都能直接跑，不写死任何绝对路径。详见 [`vendor/README.md`](vendor/README.md)。
 > **设计类补充技能**（`vendor/anthropic/`：主题配色、生成艺术、静态海报、复杂交互页面）**按需读**，出现对应需求才读；原文针对特定 Agent 宿主专调过，措辞一律以实际环境能力为准，**不得假装能做到**。先看 [`vendor/anthropic/README.md`](vendor/anthropic/README.md)。
+> **这几份来自 Anthropic 开源的技能**（<https://github.com/anthropics/skills>，Apache-2.0）：取自其中文翻译版，并按本项目做了微调——去掉了宿主专调措辞与原品牌视觉约束，加了「随包适配说明」和跨平台说明。
 
 ## 前置条件
 
@@ -324,8 +327,10 @@ ecommerce-price-hunt/
 ## Author & how it was made
 
 - **The author was a junior high school student when this repository was created.** Requirements, acceptance criteria, creative direction and final decisions were all set by the author.
+- **This project is not a Tencent WorkBuddy product and is not affiliated with it**: WorkBuddy was merely one of the tool environments involved in the early open-source writing and repository setup.
 - **The Skill prompts** were processed and formally optimised by **the DeepSeek V4.1 Flash 1017 build, using an API key purchased by the DSH GO deepseek author**, based on the author's feedback and the actual behaviour of the model, and finally summarised and consolidated into the text you see here.
-- **Open-source writing and repository construction** were handled respectively by **Hy4 on Tencent WorkBuddy** and **DeepSeek V4.1 Flash 1017** — the two models had **partly different, specifically divided roles**.
+- **Early open-source writing and repository construction** were handled respectively by **Hy4 on Tencent WorkBuddy** and **DeepSeek V4.1 Flash 1017** (the roles were partly divided).
+- **Per-version record (as it actually happened)**: the **v1.5.0** release text was drafted with the help of another AI assistant (**MiniMax M4**); **from v1.5.1 onwards**, maintenance, revisions and release text have been handled by **DeepSeek V4.1 Flash 1017**. The author makes the final call on, and takes responsibility for, all content.
 - **The author was responsible for** issuing instructions, supervising the process, giving feedback, and providing the creative ideas.
 - **First repository build date: November 2026.**
 
@@ -439,6 +444,8 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 For other hosts (Claude Code, WorkBuddy, custom harnesses), follow their own skill / prompt directory convention; without a skill mechanism, use `SKILL.md` as a system prompt and inject `references/*.md` per the on-demand table. See [docs/portability.md](docs/portability.md).
 
 > **Report layout does not depend on the host**: the HTML and visualisation skills are **bundled** under `vendor/` (`answer-visualization-preference` and `HTML & Visualization`). Before writing any HTML you must read both of them, **using relative paths only**; the chart/graphic branch additionally loads the third one (`ai-visualization`) on demand. Nothing is hard-coded to a machine-specific absolute path. See [`vendor/README.md`](vendor/README.md).
+> **Bundled design skills** under `vendor/anthropic/` (themes, generative art, static posters, complex interactive pages) are **read on demand** only; their originals were tuned for a specific Agent host, so that wording is governed by what the current environment can really do — **never pretend it worked**. Start with [`vendor/anthropic/README.md`](vendor/anthropic/README.md).
+> **These come from Anthropic's open-source skills** (<https://github.com/anthropics/skills>, Apache-2.0): taken from the Chinese translation and lightly adapted for this project — host-specific wording and original branding constraints removed, a bundled-adaptation notice and cross-platform notes added.
 
 ## Layout
 

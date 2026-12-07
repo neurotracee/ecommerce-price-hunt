@@ -21,6 +21,9 @@
 
 ### 同步修订
 
+- **`RELEASE_NOTES.md` 改为只写「这一版改了什么」**：删除与 README 重复的项目定位、作者与制作方式、授权与署名规范、免责声明、包含内容、许可等段落；安装只留 zip 链接与一句话。`scripts/validate.py` 新增护栏：Release 正文出现上述段落标题或超过 80 行即校验失败。
+- **`README.md` 更正制作分工（据实）**：明确「本项目不是腾讯 WorkBuddy 的产品或附属」；按版本记录——v1.5.0 的发布文字由另一款 AI 助手（MiniMax M4 版）协助撰写，自 v1.5.1 起由 DeepSeek V4.1 Flash 1017 版负责。
+- **`README.md` 补充来源说明**：`vendor/anthropic/` 的技能取自 Anthropic 开源技能库 <https://github.com/anthropics/skills>（Apache-2.0），为本项目做过微调（去宿主专调措辞与原品牌约束），附链接。
 - `SKILL.md`：新增「设计类补充技能」按需读取表与「有必要时去读 `vendor/anthropic/`」的指引；文件职责表同步。
 - `vendor/README.md`、`docs/portability.md`：补充 `anthropic/` 的目录映射、适用边界与冲突优先级（与随包三技能冲突时以后者为准）。
 - `scripts/validate.py`：新增校验——`vendor/anthropic/` 文件齐全、每个技能必须带「随包适配说明」与「不要假装」约束、`canvas-design` 不得打包字体目录、`SKILL.md` 必须提到按需读取。
