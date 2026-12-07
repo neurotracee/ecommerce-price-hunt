@@ -4,6 +4,40 @@
 
 本文件自 **1.1.0**（首个公开发布版本）起维护；更早的内部草稿未公开发布，不追溯记录。
 
+## [1.5.1] - 2026-12-07
+
+**维护版本：随包新增设计类补充技能（`vendor/anthropic/`），并统一跨平台兼容处理；比价方法不变。**
+
+### 新增 · 设计类补充技能（`vendor/anthropic/`，按需读）
+
+- 新增 `vendor/anthropic/`，随包 4 个设计类技能（Apache-2.0，中文翻译版副本）：
+  - `theme-factory/`：10 套配色 + 字体主题，用于统一报告视觉；
+  - `algorithmic-art/`：p5.js 生成艺术（封面 / 背景 / 装饰视觉，含 `templates/`）；
+  - `canvas-design/`：静态海报 PNG / PDF（**本副本不打包字体目录**，原目录约 5.5 MB，为控制包体已剔除）；
+  - `web-artifacts-builder/`：React + Tailwind + shadcn/ui 打包成单文件（需 Node 环境，非默认路线）。
+- **未随包**：`frontend-design`（设计方法已被 `vendor/html-visualization/` 与 `vendor/answer-visualization-preference/` 吸收并针对本项目改写）、`webapp-testing`（与 `vendor/html-visualization/html/scripts/shot.py` 的双屏自检功能重叠，避免两套并存）。
+- 每个技能 `SKILL.md` 顶部新增 **「随包适配说明」**：原文针对特定 Agent 宿主专调，其中「制品」「在对话中展示」「用 Read 工具」「保留原品牌配色」等措辞**一律以当前实际环境的能力为准**，做不到就换等价做法，**不得假装能做到**，也不沿用原作者的视觉识别。
+- `web-artifacts-builder` 补充 **「手动等价步骤」**：`scripts/*.sh` 是 bash 脚本，Windows 上不能直接在 cmd / PowerShell 运行，无 bash 时按 npm / npx 手工步骤执行。
+
+### 同步修订
+
+- `SKILL.md`：新增「设计类补充技能」按需读取表与「有必要时去读 `vendor/anthropic/`」的指引；文件职责表同步。
+- `vendor/README.md`、`docs/portability.md`：补充 `anthropic/` 的目录映射、适用边界与冲突优先级（与随包三技能冲突时以后者为准）。
+- `scripts/validate.py`：新增校验——`vendor/anthropic/` 文件齐全、每个技能必须带「随包适配说明」与「不要假装」约束、`canvas-design` 不得打包字体目录、`SKILL.md` 必须提到按需读取。
+- `.gitattributes`：补充 `*.txt` 文本 LF，以及 `*.gz` / `*.tar.gz` / `*.ttf` / `*.otf` / `*.woff` / `*.woff2` 二进制不转换。
+
+### 跨平台兼容
+
+- `vendor/anthropic/` 下目录与文件名**全部使用 ASCII**（不含中文括号与空格），避免 Windows / 旧版 shell / 压缩工具的路径问题。
+- 文本文件换行统一 **LF**；二进制资源不做换行转换。
+- 一律使用相对路径 `vendor/anthropic/...`，**不写死**任何盘符或宿主专属路径。
+- 外部依赖（p5.js CDN、Node 18+、网络）**现场确认**，不满足就放弃该路线并退回单文件 HTML / 纯 CSS / 内联 SVG，在报告「局限」注明降级原因。
+
+### 保留 · 本项目独有内容
+
+- 比价流程、药品专项、平台实录（京东 / 拼多多 / 淘宝 / **抖音商城** / 快手 / 美团买药等真实被比价平台）、报告章节与双屏自检、`assets/report-skeleton.html`、`scripts/`、授权与免责声明全部保留。
+- 版本号 1.5.0 → 1.5.1；`README.md`（中英）与 `RELEASE_NOTES.md` 的下载链接同步到新版本 zip。
+
 ## [1.5.0] - 2026-12-06
 
 **维护版本：随包 HTML / 可视化技能通用化，去掉厂商专属约定；比价方法不变。**

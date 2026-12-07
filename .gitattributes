@@ -11,6 +11,7 @@
 *.yaml     text eol=lf
 *.cff      text eol=lf
 LICENSE    text eol=lf
+*.txt      text eol=lf
 
 # 二进制与压缩包不做换行转换
 *.png      binary
@@ -18,3 +19,9 @@ LICENSE    text eol=lf
 *.webp     binary
 *.pdf      binary
 *.zip      binary
+*.gz       binary
+*.tar.gz   binary
+*.ttf      binary
+*.otf      binary
+*.woff     binary
+*.woff2    binary

@@ -216,6 +216,31 @@ for _v in ("vendor/README.md",
            "vendor/html-visualization/ai-visualization/SKILL.md",
            "vendor/html-visualization/html/scripts/shot.py"):
     require((ROOT / _v).is_file(), f"缺少随包技能文件 {_v}")
+# 设计类补充技能（v1.5.1 起随包）：必须齐全，且必须带顶部适配说明
+for _v in ("vendor/anthropic/README.md",
+           "vendor/anthropic/theme-factory/SKILL.md",
+           "vendor/anthropic/algorithmic-art/SKILL.md",
+           "vendor/anthropic/algorithmic-art/templates/viewer.html",
+           "vendor/anthropic/canvas-design/SKILL.md",
+           "vendor/anthropic/web-artifacts-builder/SKILL.md"):
+    require((ROOT / _v).is_file(), f"缺少随包设计技能文件 {_v}")
+for _v in ("vendor/anthropic/theme-factory/SKILL.md",
+           "vendor/anthropic/algorithmic-art/SKILL.md",
+           "vendor/anthropic/canvas-design/SKILL.md",
+           "vendor/anthropic/web-artifacts-builder/SKILL.md"):
+    _txt = read(_v)
+    require("随包适配说明" in _txt,
+            f"{_v} 缺少顶部「随包适配说明」（原文为宿主专调，必须声明以实际环境为准）")
+    require("不要假装" in _txt,
+            f"{_v} 缺少「不要假装能做到」的约束")
+# canvas-design 刻意不打包字体：正文必须说明，避免模型去找不存在的目录
+require("未打包字体" in read("vendor/anthropic/canvas-design/SKILL.md"),
+        "vendor/anthropic/canvas-design/SKILL.md 未说明「本副本未打包字体」")
+require(not (ROOT / "vendor/anthropic/canvas-design/canvas-fonts").exists(),
+        "vendor/anthropic/canvas-design/canvas-fonts 不应随包（会显著增大体积）")
+# SKILL.md 必须告诉模型「有必要时去读 anthropic」
+require("vendor/anthropic/" in _skill, "SKILL.md 未提到 vendor/anthropic/ 补充技能")
+require("按需读" in _skill, "SKILL.md 未说明 vendor/anthropic/ 为按需读取")
 for _v in ("vendor/answer-visualization-preference/SKILL.md",
            "vendor/html-visualization/html/SKILL.md"):
     require(_v in _skill, f"SKILL.md 未要求写 HTML 前阅读 {_v}")

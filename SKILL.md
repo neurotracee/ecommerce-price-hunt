@@ -1,6 +1,6 @@
 ---
 name: ecommerce-price-hunt
-version: 1.5.0
+version: 1.5.1
 description: 当用户要求针对某个商品或药品做全网比价——例如说「开始针对某某商品进行全网比价」「到各大电商平台看看哪个最划算」「查一下这个药各平台多少钱」并要求价格、性价比、发货地或时效，或要 HTML 比价报告时使用。通用商品走通用流程；目标为药品时自动启用药字号闸门，只认国药准字，排除妆字号/食字号/健字号/消字号/械字号。也用于同一商品多平台比价与最低价前 N 名深挖。不适用于：单平台内查价/凑单、无比价诉求的购物咨询、二手与服务类非标品、金融产品比价、价格历史监控（详见文内「不适用于」）。
 ---
 
@@ -14,7 +14,7 @@ description: 当用户要求针对某个商品或药品做全网比价——例�
 > 用途限制与完整免责声明见仓库 `README.md` 开头；本文件【药品专项】中的用途限制为**强制约束**，不得删改。
 > 授权：文档/提示词 CC BY-SA 4.0、代码/模板 MIT，**任何二次开发、商用、借用均可**，但必须标注两个仓库地址并说明同一作者管理（见 `NOTICE.md`）。
 > **协议 ≠ 用途**：授权放开的是版权层面的使用方式，**不是**对使用场景的免责；本文件下方的硬规则与【药品专项】限制不因商用授权而失效。
-> **本文件对应版本：v1.5.0。** 每次输出都要在结尾带上当前版本并做一次更新检查（见文末「版本自检与升级提示」，只在任务交付后执行，不占用采集 token）。
+> **本文件对应版本：v1.5.1。** 每次输出都要在结尾带上当前版本并做一次更新检查（见文末「版本自检与升级提示」，只在任务交付后执行，不占用采集 token）。
 > 遇到越界请求（群控、刷单、爬取、绕过风控等）一律拒绝并附一句风险提示，**不提供变通方案**，规则见「越界请求怎么答」。
 
 ## 第 0 步：品类判定（决定后面用哪套规则）
@@ -56,6 +56,22 @@ description: 当用户要求针对某个商品或药品做全网比价——例�
 | 回答可视化偏好 | `vendor/answer-visualization-preference/SKILL.md` | 该不该出图、出何种形态；色块分区 / 进度条 / 箭头因果链；移动端断点与「克制优先」 |
 | HTML 与可视化 | `vendor/html-visualization/html/SKILL.md` | 单文件自包含、语义化文件名、文件交付（`deliver_files` 为能力占位名，缺失时直接给路径）、`scripts/shot.py` 双屏自检 |
 | 数据可视化（按需） | `vendor/html-visualization/ai-visualization/SKILL.md` | 出现趋势/占比/排行/分布/机制/流程/架构等图表分支时，按它的路由再加载对应 `references/` 文件 |
+
+**设计类补充技能（`vendor/anthropic/`，按需读，不要每次都读）**
+
+写报告遇到下面这些需求时，**有必要就去读** `vendor/anthropic/` 里对应的技能；用不到就不读，避免白占 token：
+
+| 什么时候有必要读 | 相对路径 | 管什么 |
+| --- | --- | --- |
+| 报告配色杂乱、想要一套协调的色板 + 字体搭配 | `vendor/anthropic/theme-factory/SKILL.md` | 10 套预设主题（配色 + 字体），可直接套用或按需自建 |
+| 需要封面图、背景纹理、装饰性生成视觉 | `vendor/anthropic/algorithmic-art/SKILL.md` | p5.js 生成艺术（**不能替代数据图表**） |
+| 用户明确要**静态海报 / 封面**（PNG / PDF） | `vendor/anthropic/canvas-design/SKILL.md` | 设计哲学 + 画布创作（**本副本不打包字体**） |
+| 需要多组件、带状态管理的复杂交互页面 | `vendor/anthropic/web-artifacts-builder/SKILL.md` | React + Tailwind + shadcn/ui 打包成单文件（**需 Node 环境，非默认路线**） |
+
+- **先读 `vendor/anthropic/README.md`**，它写明了这些副本的适用边界与「原文宿主专调措辞一律以实际环境为准」的约定。
+- **这些是参考方法，不是硬性规范**：原文针对特定 Agent 宿主专调过，出现「制品」「在对话中展示」「用 Read 工具」等说法时**以当前实际能力为准**，做不到就换等价做法，**不要假装能做到**。
+- **冲突时以上面三个随包技能和本文件为准**；`vendor/anthropic/` 只是补充，不覆盖它们。
+- **不要照搬原文的品牌配色与字体**：本项目不沿用原作者的视觉识别，配色以 `theme-factory` 选定主题或用户指定风格为准。
 
 - **两个技能都要读；第三个按需**：报告含精确数值图表、机制/流程图解时才加载 `ai-visualization`，避免每次全量注入浪费 token。
 - **只用相对路径**：`vendor/...`。**严禁写死** `C:\Users\...`、`%LOCALAPPDATA%\...`、`~/.dsh/skills/...`、`/mnt/...` 这类环境专属路径——每台机器、每个宿主都不同，写死必然找不到文件。
@@ -137,7 +153,7 @@ description: 当用户要求针对某个商品或药品做全网比价——例�
 | 首次做某平台 | `references/platform-playbooks.md` |
 | 读不到屏幕、误点、页面是图 | `references/screen-reading.md` |
 | 换算、券与运费 | `references/pricing-method.md` |
-| 写报告（出 HTML） | **必读** `vendor/answer-visualization-preference/SKILL.md` + `vendor/html-visualization/html/SKILL.md` + `references/report-spec.md`；报告含图表/图解时再加读 `vendor/html-visualization/ai-visualization/SKILL.md` |
+| 写报告（出 HTML） | **必读** `vendor/answer-visualization-preference/SKILL.md` + `vendor/html-visualization/html/SKILL.md` + `references/report-spec.md`；报告含图表/图解时再加读 `vendor/html-visualization/ai-visualization/SKILL.md`；**配色/封面/复杂交互等设计需求出现时，再按需加读 `vendor/anthropic/README.md` 与对应技能** |
 
 ## 交付检查
 - 每条记录能对上「平台+店铺+规格+价格+时间」？
@@ -157,6 +173,7 @@ description: 当用户要求针对某个商品或药品做全网比价——例�
 - `vendor/answer-visualization-preference/`：**随包**的可视化偏好技能（该不该出图、出图形态、设计语言与移动端断点）。
 - `vendor/html-visualization/html/`：**随包**的 HTML 生成技能（单文件自包含、交付规范、`scripts/shot.py` 双屏自检）。
 - `vendor/html-visualization/ai-visualization/`：**随包**的图表/图解路由技能（命中趋势、占比、机制、流程等分支时按需加载）。
+- `vendor/anthropic/`：**随包**的设计类补充技能（主题配色、生成艺术、静态海报、复杂交互页面），**按需读**，先看 `vendor/anthropic/README.md` 的适用边界；原文的宿主专调措辞一律以实际环境为准。
 - `vendor/README.md`：随包技能的来源映射、相对路径约定与版权说明（**不要改 vendor 内的内容**）。
 - `docs/portability.md`：宿主能力映射与无 html 技能时的替代做法（**本技能文件之外的移植说明，不需要在每次任务里加载**）。
 - `README.md`：项目定位、DSH go 出处、完整免责声明（首次安装时读一次即可）。
@@ -171,7 +188,7 @@ description: 当用户要求针对某个商品或药品做全网比价——例�
 
 ## 版本自检与升级提示（每次任务结束都做）
 
-**当前版本：v1.5.0** ｜ 与同目录 `VERSION` 不一致时以 `VERSION` 为准，并在结尾注明「本文件与 VERSION 不一致」
+**当前版本：v1.5.1** ｜ 与同目录 `VERSION` 不一致时以 `VERSION` 为准，并在结尾注明「本文件与 VERSION 不一致」
 **仓库**：GitHub <https://github.com/neurotracee/ecommerce-price-hunt> ｜ Gitee <https://gitee.com/bio234/ecommerce-price-hunt>
 
 1. **顺序不能颠倒**：先把比价任务做完、报告交付完，再反过来做版本检查；检查最多花一次请求，**不得占用采集与写作的 token**。
@@ -184,7 +201,7 @@ description: 当用户要求针对某个商品或药品做全网比价——例�
 
 **每次任务的最终回复结尾固定追加（默认开启；只加在交付那一条回复上，中间过程不重复，一行，不解释）：**
 
-> 📌 ecommerce-price-hunt v1.5.0 · 最新 v{远端或"未查到"}（{来源}）· {已是最新 / 落后 N 个版本，要不要我说明怎么升级？}
+> 📌 ecommerce-price-hunt v1.5.1 · 最新 v{远端或"未查到"}（{来源}）· {已是最新 / 落后 N 个版本，要不要我说明怎么升级？}
 
 **不是最新时，总共多给 3–5 行，不要更长：**
 - **差距**：`vX.Y.Z → vA.B.C`，落后几个版本（或差在哪个位）。

@@ -10,7 +10,7 @@ type: software
 authors:
   - name: "neurotracee"
     website: "https://github.com/neurotracee"
-version: 1.5.0
+version: 1.5.1
 date-released: 2026-12-06
 repository-code: "https://github.com/neurotracee/ecommerce-price-hunt"
 repository-artifact: "https://gitee.com/bio234/ecommerce-price-hunt"

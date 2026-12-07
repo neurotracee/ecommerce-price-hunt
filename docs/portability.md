@@ -48,6 +48,18 @@
 - 自检脚本：`vendor/html-visualization/html/scripts/shot.py`（相对路径调用）；
 - 随包技能为**通用化版本**：不绑定任何厂商或宿主，文件交付用能力占位名 `deliver_files`（当前环境没有等价能力时，直接在回复里给出文件路径）。
 
+### 设计类补充技能（v1.5.1 起随包，按需）
+
+`vendor/anthropic/` 放了一组设计类补充技能，**不是必读**，出现对应需求时才读：
+
+- `vendor/anthropic/README.md`：**先读这个**，写明适用边界；
+- `theme-factory/`：报告配色与字体搭配；
+- `algorithmic-art/`：封面 / 背景 / 装饰性生成视觉（**不替代数据图表**）；
+- `canvas-design/`：静态海报 PNG / PDF（**本副本不打包字体**）；
+- `web-artifacts-builder/`：多组件、带状态管理的复杂交互页面（**需 Node 环境，非默认路线**）。
+
+这些副本的原文针对特定 Agent 宿主专调过，「制品」「在对话中展示」「用 Read 工具」「保留某某品牌配色」等措辞**一律以当前实际环境的能力为准**：做不到就换等价做法，**不要假装能做到**，也不沿用原作者的视觉识别。与 `vendor/html-visualization/`、`vendor/answer-visualization-preference/` 或 `SKILL.md` 冲突时，**以后三者为准**。
+
 宿主自带 HTML 技能（DSH go 的 `html` 等）仍然可以叠加使用，但**不再是前提**。`vendor/` 缺失（有人只拷了 `SKILL.md`）时的降级做法：
 
 - 按 `references/report-spec.md` 自己实现，至少满足：

@@ -38,6 +38,7 @@
 | ----------------------------------------------------------------------------------- | ---------------- | --------------------------- |
 | 文档与提示词（`README*`、`SKILL.md`、`references/`、`docs/`、`examples/`、`NOTICE.md` 等所有非代码文本） | **CC BY-SA 4.0** | 署名 + 标明修改 + 相同方式共享，**允许商用** |
 | 代码与模板（`scripts/`、`assets/`）                                                         | **MIT**          | 允许商用、允许闭源衍生，需保留版权与许可声明      |
+| 随包第三方技能（`vendor/anthropic/`）                                                   | **Apache-2.0**   | 版权归 Anthropic 所有，各技能目录内附 `LICENSE.txt` |
 
 **两条硬要求，删掉任何一条都不合规：**
 
@@ -64,10 +65,10 @@
 
 **不用 clone 仓库，不用敲命令，也不用在本页翻上翻下找说明。**
 
-**第 1 步｜直接把压缩包下载下来**（技能安装包 `ecommerce-price-hunt-v1.5.0.zip`）：
+**第 1 步｜直接把压缩包下载下来**（技能安装包 `ecommerce-price-hunt-v1.5.1.zip`）：
 
-- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
-- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
 
 **第 2 步｜把 zip 交给 DSH**：最稳的是把上面下载到的**文件本身**直接拖进对话框，或作为附件上传；也可以把下载链接发给它、让它自己取（见下方说明）。
 
@@ -158,6 +159,7 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 其他 Agent 平台（Claude Code、WorkBuddy、自定义 Harness 等）按各自的 skill / prompt 目录约定放置；没有技能机制时，把 `SKILL.md` 当系统提示词，`references/*.md` 按「按需加载」表注入即可。详见 [docs/portability.md](docs/portability.md)。
 
 > **报告排版不依赖宿主**：HTML 与可视化能力已**随包内置**在 `vendor/` 里（`answer-visualization-preference` 与 `HTML & Visualization` 两个技能），写 HTML 前必须用**相对路径**同时读这两个技能；图表分支再按需读第三个（`ai-visualization`）。换机器、换宿主都能直接跑，不写死任何绝对路径。详见 [`vendor/README.md`](vendor/README.md)。
+> **设计类补充技能**（`vendor/anthropic/`：主题配色、生成艺术、静态海报、复杂交互页面）**按需读**，出现对应需求才读；原文针对特定 Agent 宿主专调过，措辞一律以实际环境能力为准，**不得假装能做到**。先看 [`vendor/anthropic/README.md`](vendor/anthropic/README.md)。
 
 ## 前置条件
 
@@ -194,6 +196,7 @@ ecommerce-price-hunt/
 │   ├── pricing-method.md          # 单价换算、实付公式、券门槛、风险标记
 │   └── report-spec.md             # 报告 10 章节、视口探测、自检清单
 ├── vendor/                        # 随包内置的可视化 / HTML 技能（写报告前必读）
+│   └── anthropic/                 # 随包设计类补充技能（按需读，Apache-2.0）
 │   ├── answer-visualization-preference/SKILL.md
 │   ├── html-visualization/html/   # 含 scripts/shot.py 双屏自检
 │   └── html-visualization/ai-visualization/  # 图表/图解分支，按需加载
@@ -336,6 +339,7 @@ ecommerce-price-hunt/
 | --- | --- | --- |
 | Documentation and prompts (`README*`, `SKILL.md`, `references/`, `docs/`, `examples/`, `NOTICE.md`, all other non-code text) | **CC BY-SA 4.0** | Attribution + indicate changes + ShareAlike; **commercial use allowed** |
 | Code and templates (`scripts/`, `assets/`) | **MIT** | Commercial use and closed-source derivatives allowed; keep the copyright and permission notice |
+| Bundled third-party skills (`vendor/anthropic/`) | **Apache-2.0** | Copyright Anthropic; each skill folder ships its own `LICENSE.txt` |
 
 **Two hard requirements — dropping either one is non-compliant:**
 
@@ -360,9 +364,9 @@ Full terms, copy-paste attribution blocks and "where the notice counts": see [`N
 
 **No cloning, no terminal commands, no jumping up and down this page.**
 
-1. **Download the zip** (`ecommerce-price-hunt-v1.5.0.zip`):
-   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
-   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+1. **Download the zip** (`ecommerce-price-hunt-v1.5.1.zip`):
+   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
 2. **Hand the zip to DSH** — the safest route is to drag the **file** you just downloaded into the chat, or attach it; alternatively paste the download link and let it fetch the file (see the note below).
    > 💡 **Both routes work: downloading by hand is the safer bet, pasting the link is worth a try.**
    > - **Recommended:** download the zip yourself and send the **file** (drag it in, or attach it).

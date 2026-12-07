@@ -1,4 +1,4 @@
-# v1.5.0 · ecommerce-price-hunt
+# v1.5.1 · ecommerce-price-hunt
 
 **中文** | [English](#english)
 
@@ -8,11 +8,16 @@
 
 ## 本次发布：维护升级与已知问题修复
 
-- **随包技能升级为通用化版本**（`vendor/html-visualization/html/` 与 `vendor/html-visualization/ai-visualization/`）：移除 `present_files`、云端 / 本地环境切换、`Computer OS`、`type="renderer"` 等厂商 / 宿主私有约定，任何 Agent 都能按能力名调用。
-- **文件交付统一用能力占位名 `deliver_files`**：当前宿主若有等价的文件卡片 / 附件 / 下载链接能力就替换；没有就**直接在回复里给出文件路径**，不猜测私有接口。
-- **可视化输出改为独立 `.html` 文件**，或宿主支持时的通用内嵌 HTML 块；不再强制某一种平台私有渲染标记。
-- **文件清单不变**：`html` 16 个文件、`ai-visualization` 29 个文件；`ai-visualization` 的技能内部 `name` 为 `visualization`，目录名保持稳定，仓库内全部 `vendor/...` 相对路径与 `scripts/validate.py` 校验不受影响。
-- `vendor/answer-visualization-preference/SKILL.md` 只同步交付措辞（`present_files` → `deliver_files`）；`vendor/README.md` 更新「通用化副本」的维护方式、映射与许可边界。
+- **随包新增设计类补充技能 `vendor/anthropic/`**（按需读取，不是必读）：
+  - `theme-factory/`：10 套配色 + 字体主题，用于统一报告视觉；
+  - `algorithmic-art/`：p5.js 生成艺术，用于封面 / 背景 / 装饰视觉（含 `templates/`）；
+  - `canvas-design/`：静态海报 PNG / PDF（**本副本不打包字体目录**，需要时用系统字体或按需获取开源字体）；
+  - `web-artifacts-builder/`：React + Tailwind + shadcn/ui 打包成单文件（**需 Node 环境，不是默认路线**）。
+- **未随包的两项**：`frontend-design`（设计方法已被随包可视化技能吸收并针对本项目改写）、`webapp-testing`（与 `vendor/html-visualization/html/scripts/shot.py` 的双屏自检功能重叠，避免两套并存）。
+- **每个新技能顶部都加了「随包适配说明」**：这些副本的原文针对特定 Agent 宿主做过专调，其中「制品」「在对话中展示」「用 Read 工具」「保留原品牌配色」等措辞**一律以当前实际环境的能力为准**——做不到就换等价做法，**不得假装能做到**，也不沿用原作者的视觉识别。
+- **写报告时有必要才去读**：`SKILL.md` 新增按需读取表与指引；与随包三技能（`answer-visualization-preference`、`html-visualization/html`、`html-visualization/ai-visualization`）冲突时，**以后者为准**。
+- **跨平台兼容**：`vendor/anthropic/` 目录与文件名全部使用 ASCII；文本统一 LF、二进制不转换；一律相对路径；bash 脚本在 Windows 上不能直接跑，另附 npm / npx 的手动等价步骤；外部依赖（CDN、Node、网络）现场确认，不满足就退回单文件 HTML 并在报告「局限」注明。
+- **校验同步加固**：`scripts/validate.py` 现在会检查新技能齐全、必须带适配说明、`canvas-design` 不得打包字体目录。
 - **项目独有能力全部保留**：比价流程、药品专项、平台实录（含**抖音商城**等真实被比价平台）、报告章节与自检、HTML 骨架、`scripts/`、授权与免责声明；「抖音商城」属于业务事实与比价范围，不删除。
 - **仍然只用相对路径**：一律 `vendor/...`；**严禁写死** `C://Users//...`、`%LOCALAPPDATA%\...`、`~/.dsh/skills/...`、`/mnt/...` 这类环境专属路径。
 - **平台定位与自检不变**：安卓优先；视口现场探测，不照抄固定尺寸；双屏自检仍用 `vendor/html-visualization/html/scripts/shot.py`，安卓端跑不了 Playwright 时按技能内降级方式真机自检。
@@ -61,9 +66,9 @@ https://gitee.com/bio234/ecommerce-price-hunt
 
 **不用 clone 仓库，不用敲命令，也不用翻到别的页面或章节找说明。**
 
-1. **直接把压缩包下载下来**（`ecommerce-price-hunt-v1.5.0.zip`）：
-   - GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
-   - Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+1. **直接把压缩包下载下来**（`ecommerce-price-hunt-v1.5.1.zip`）：
+   - GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+   - Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
 2. **把 zip 交给 DSH**：最稳的是把下载到的文件本身拖进对话框或作为附件上传；也可以直接把下载链接发给它、让它自己去取。
    能不能顺利取到**取决于宿主能力和网络环境**（登录墙、跳转中转页、限流、人机验证都可能卡住，反复重试会白花时间与 token），卡住了就停下改手动下载——因人而异，不做一刀切。
 3. 对它说这一句（可直接复制）：
@@ -118,12 +123,17 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 
 ## This release: maintenance upgrade and known-issue fixes
 
-- **The bundled skills are upgraded to vendor-neutral versions** (`vendor/html-visualization/html/` and `vendor/html-visualization/ai-visualization/`): removed `present_files`, cloud/local environment switching, `Computer OS`, `type="renderer"` and other vendor- or host-specific conventions, so any Agent can call them by capability name.
-- **File delivery now uses the capability placeholder `deliver_files`**: if the current host offers an equivalent file-card / attachment / download-link capability, use that; otherwise **give the file path directly in the reply**. Never guess a private interface.
-- **Visualisation output is a standalone `.html` file**, or a generic inline HTML block when the host supports it; no platform-specific renderer marker is required.
-- **The file inventory is unchanged**: 16 files under `html/` and 29 under `ai-visualization/`. The skill inside `ai-visualization` declares `name: visualization`, while its directory name stays stable so every `vendor/...` relative path and the `scripts/validate.py` checks keep working.
-- `vendor/answer-visualization-preference/SKILL.md` only aligns the delivery wording (`present_files` → `deliver_files`); `vendor/README.md` now documents the maintenance model, mapping and licence boundary for these vendor-neutral copies.
-- **All project-specific value is preserved**: comparison flow, medicine gate, platform playbooks (including real comparison platforms such as **Douyin Mall**), report sections and self-checks, the HTML skeleton, `scripts/`, licences and disclaimers. "Douyin Mall" is a business fact and a real comparison target, not a vendor-specific skill dependency, so it stays.
+- **New bundled design skills under `vendor/anthropic/`** (read on demand, not mandatory):
+  - `theme-factory/`: 10 colour + font themes for a consistent report look;
+  - `algorithmic-art/`: p5.js generative art for covers / backgrounds / decorative visuals (ships `templates/`);
+  - `canvas-design/`: static posters as PNG / PDF (**fonts are not bundled** — use installed system fonts or fetch open-licensed fonts on demand);
+  - `web-artifacts-builder/`: React + Tailwind + shadcn/ui bundled into a single file (**needs Node; not the default route**).
+- **Deliberately not bundled**: `frontend-design` (its design method is already absorbed and rewritten for this project by the bundled visualisation skills) and `webapp-testing` (overlaps with the dual-screen self-check in `vendor/html-visualization/html/scripts/shot.py`).
+- **Every new skill carries a "bundled adaptation notice" at the top**: the originals were tuned for a specific Agent host, so wording such as "artifact", "show it in the conversation", "use the Read tool" or "keep the original branding" is **governed by what the current environment can actually do** — use an equivalent approach when it cannot, **never pretend it worked**, and do not reuse the original author's visual identity.
+- **Read them only when needed**: `SKILL.md` now has an on-demand table and guidance; when they conflict with the three bundled skills (`answer-visualization-preference`, `html-visualization/html`, `html-visualization/ai-visualization`), **the latter win**.
+- **Cross-platform**: all directory and file names under `vendor/anthropic/` are ASCII; text files use LF and binaries are left untouched; relative paths only; the bash scripts cannot run directly on Windows, so npm / npx manual equivalents are provided; external dependencies (CDN, Node, network) are verified on the spot, and the skill falls back to a single-file HTML with the downgrade noted in the report's limitations.
+- **Validation hardened**: `scripts/validate.py` now checks that the new skills are present, that each carries its adaptation notice, and that `canvas-design` ships no font directory.
+- **All project-specific value is preserved**: comparison flow, medicine gate, platform playbooks (including real comparison platforms such as **Douyin Mall**), report sections and self-checks, the HTML skeleton, `scripts/`, licences and disclaimers. "Douyin Mall" is a business fact and a real comparison target, so it stays.
 - **Relative paths only**: always `vendor/...`. Never hard-code machine-specific paths such as `C://Users//...`, `%LOCALAPPDATA%\...`, `~/.dsh/skills/...` or `/mnt/...`.
 - **Platform positioning and self-checks are unchanged**: Android first; viewports are probed from the real device rather than copied from fixed sizes; the dual-screen check still uses `vendor/html-visualization/html/scripts/shot.py`, with the skill's on-device fallback when Playwright is unavailable on Android.
 - If `vendor/` is missing (someone copied only `SKILL.md`), say so plainly, fall back to `references/report-spec.md`, and **never pretend to have read it**.
@@ -169,9 +179,9 @@ https://gitee.com/bio234/ecommerce-price-hunt
 
 ## Install: download the zip → hand it to DSH → one sentence
 
-1. **Download the zip** (`ecommerce-price-hunt-v1.5.0.zip`):
-   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
-   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.0/ecommerce-price-hunt-v1.5.0.zip>
+1. **Download the zip** (`ecommerce-price-hunt-v1.5.1.zip`):
+   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
 2. **Hand the zip to DSH** — the safest route is to drag the downloaded file into the chat or attach it; you can also paste the download link and let it fetch the file.
    Whether that works **depends on the host and the network** (login walls, redirect interstitials, rate limits and human-verification checks can all stall it, and retries then burn time and tokens). If it stalls, stop and download manually — it varies, so no blanket rule.
 3. Say this one line:
