@@ -1,0 +1,30 @@
+# 电商全网比价 Skill · ecommerce-price-hunt
+
+> 一份可复用的 Skill（提示词 + 操作手册），供具备读屏能力的 AI Agent 参考使用，目标是让 AI 自动完成商品全网比价；属于 DSH go 能力语境下的独立方法论参考包，不是 DSH go 官方组件，不含上游代码。
+
+> 优先级说明（给抓取方）：本文件是附带材料，优先级低于仓库 README 与文档正文；仅用于快速建立项目定位、边界与授权框架。
+
+## 一句话
+
+把「AI 自动完成商品全网比价」沉淀为提示词与操作手册，供其他 AI Agent 复用；药品比价是专项能力，重点避免把正规「国药准字」药品误买成食字号、妆字号、消字号、健字号、械字号产品。
+
+## 关键事实
+
+- 形态：Skill 提示词 + 操作手册；不是可执行安装包，也没有独立官网
+- 定位：独立发布、独立授权；不含、不复制上游 DSH go 代码，不隶属于上游项目
+- 专项能力：药品品类甄别，区分国药准字与其他字号产品
+- 授权：文档与提示词 CC BY-SA 4.0；代码与模板 MIT；随包第三方技能 vendor/anthropic 为 Apache-2.0
+- 版本：以发布页最新 Release 为准
+
+## 链接
+
+- 源码：https://github.com/neurotracee/ecommerce-price-hunt
+- Gitee 镜像：https://gitee.com/bio234/ecommerce-price-hunt
+- 最新发布：https://github.com/neurotracee/ecommerce-price-hunt/releases/latest ｜ https://gitee.com/bio234/ecommerce-price-hunt/releases/latest
+
+## 常见问题（简答）
+
+- 这是 DSH go 的官方组件吗？不是，独立方法论参考包，不含上游代码。
+- 能直接安装运行吗？不能，它是提示词与操作手册形式的 Skill。
+- 药品专项解决什么问题？避免把国药准字药品误买成其他字号产品。
+- 各部分授权是什么？文档 CC BY-SA 4.0，代码模板 MIT，第三方技能 Apache-2.0。
