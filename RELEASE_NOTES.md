@@ -1,59 +1,53 @@
-# v1.5.1 · ecommerce-price-hunt
+# v1.5.2 · ecommerce-price-hunt
 
 **中文** | [English](#english)
 
 > 本页只写这一版改了什么。安装、授权、作者与制作方式、免责声明一律见 [README.md](README.md)，不在这里重复。
 
+北京时间 2026-12-22 发布
+
 ## 更新与修复
 
-- **新增随包设计技能** `vendor/anthropic/`（按需读取，不是必读）：主题配色、生成艺术、静态海报、复杂交互页面。
-- **来源**：上面四个技能取自 Anthropic 开源技能库 <https://github.com/anthropics/skills>（Apache-2.0），用的是社区中文翻译版，各技能目录内保留原始 `LICENSE.txt`。本项目只做了这些改动：删去针对特定宿主的专调措辞（制品、对话内展示、指定工具名）与原品牌视觉约束，每个技能顶部加「随包适配说明」，补跨平台说明，剔除约 5.5 MB 字体。逐个对应：
+- **新增【处方药安全提醒】**（`references/drug-safety.md`）：目标为**处方药**时，比价照做，但最终回复与报告显眼位置必带用药安全提醒——安全风险、长期可能影响、相对概率（常见 / 罕见等客观表述），并建议「谨慎选择，最好先咨询医师或药师」。
+  - **全球适用**：不只看中国大陆，按用户所在地 / 收货地的处方药与管制规定说话（麻醉药品、精神药品、含可待因或含麻黄碱复方制剂等）；跨境购药、邮寄提示可能受海关与当地法规限制。
+  - **特别告知**：抗菌药 / 抗生素要讲个人胃肠道反应等，也要讲公共层面的**抗菌药物耐药（AMR）**、对病毒性感染无效；易滥用或误用的处方药（镇静催眠类、阿片类、含可待因制剂、激素类等）与其他影响较大的处方药单独提示。
+  - **非处方药（OTC）按需**提醒并建议咨询药师或医生；**不是药就不套用**。
+- **新增电脑端 AI Agent 经 ADB 操作手机**（`references/adb-control.md`）：手机端额度用完时，可在电脑上下载 zip 交给能执行命令的 AI Agent，经 **USB 调试**或**无线调试**（`adb pair` / `adb connect`）操作同一部手机。**要求 Agent 不要硬算坐标**：优先 `uiautomator dump` 读节点 bounds 再点，只有读不到结构时才截图、用整张原图读；不靠肉眼估坐标，不对截图硬裁剪反推坐标。
+- **版本自检调整**：每次报告 / 任务回复结尾固定一行极短播报（当前版本 · 最新版本 · 是否最新）；有新版本时最多再加 2 行——一句话说改了什么、问你是否更新并附 Release 链接。**只问不自行更新**；检查改为一次请求读 `VERSION`，不再用发布接口的 latest 捷径。
+- **校验加固**：`scripts/validate.py` 新增两份规范文件、处方药提醒、ADB 约束、版本播报等检查；`README.md`（中英）、`docs/portability.md`、`docs/faq.md`、`examples/prompt-examples.md`、`llms.txt` 同步更新。
+- 比价流程、药品专项闸门、平台实录、报告章节与双屏自检**均未改动**。
 
-  | 技能 | 保留 | 改动 |
-  | --- | --- | --- |
-  | `theme-factory` | 10 套主题与展示 PDF 原样 | 仅加适配说明 |
-  | `algorithmic-art` | 交互骨架、模板 | 配色与视觉整体换掉 |
-  | `canvas-design` | `SKILL.md` 与许可 | 字体不打包 |
-  | `web-artifacts-builder` | 脚本与组件包 | 补 Windows 手动等价步骤 |
+安装：下载 `ecommerce-price-hunt-v1.5.2.zip`，发给 AI，说「帮我安装它到本地目录即可，我要把它添加进来」。
 
-- **未随包** `frontend-design`、`webapp-testing`：前者设计方法已被现有随包技能吸收，后者与 `shot.py` 双屏自检重叠，留着是两套并存的负担。
-- **每个新技能顶部加「随包适配说明」**：原文有针对特定 Agent 宿主的专调措辞（制品、对话内展示、指定工具名、原品牌配色），一律以当前实际环境为准，做不到就换等价做法，不得假装做到。
-- **跨平台**：新增目录与文件名全 ASCII、文本统一 LF、二进制不转换；`web-artifacts-builder` 的 bash 脚本在 Windows 上不能直接跑，补了 npm / npx 手动等价步骤。
-- **校验加固**：`scripts/validate.py` 新增新技能齐全性、适配说明、字体不打包等检查。
-- 比价流程、药品专项、平台实录、报告规范与自检**均未改动**。
+- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
+- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
 
-安装：下载 `ecommerce-price-hunt-v1.5.1.zip`，发给 AI，说「帮我安装它到本地目录即可，我要把它添加进来」。
-
-- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
-- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+点击返回首页 [README.md](README.md)
 
 ---
 
 # English
 
-[中文](#v151--ecommerce-price-hunt) | **English**
+[中文](#v152--ecommerce-price-hunt) | **English**
 
 > This page lists only what changed in this version. Installation, licensing, authorship and disclaimers live in [README.md](README.md) and are not repeated here.
 
+Released 2026-12-22 (Beijing time)
+
 ## Changes and fixes
 
-- **New bundled design skills** under `vendor/anthropic/` (read on demand, not mandatory): colour themes, generative art, static posters, complex interactive pages.
-- **Where they come from**: those four skills are taken from Anthropic's open-source skills repository <https://github.com/anthropics/skills> (Apache-2.0), via the community Chinese translation; each skill folder keeps its original `LICENSE.txt`. This project only changed the following: host-specific wording was removed (artifacts, in-conversation display, specific tool names) along with the original branding constraints, a bundled-adaptation notice was added at the top of every skill, cross-platform notes were added, and about 5.5 MB of fonts were dropped. Skill by skill:
+- **New prescription-medicine safety notice** (`references/drug-safety.md`): when the target is a **prescription-only medicine**, the comparison runs as usual, but the final reply and the report both carry a prominent medication-safety notice — safety risks, possible long-term effects, relative probability (common / rare, stated objectively) — and advise: choose carefully and consult a physician or pharmacist first.
+  - **Worldwide**: not mainland China only — follow the prescription and controlled-substance rules of the user's country or delivery region (narcotics, psychotropics, codeine- or ephedrine-containing combinations); cross-border purchase or mail order may be restricted by customs and local law.
+  - **Special notices**: antibiotics must cover personal effects (e.g. gastrointestinal upset) and the public-health side — **antimicrobial resistance (AMR)** and the fact that they do not work for viral infections; abuse- or misuse-prone prescription medicines (sedative-hypnotics, opioids, codeine-containing products, corticosteroids, etc.) and other high-impact prescription medicines get a separate note.
+  - **OTC medicines** get a notice on demand and a suggestion to consult a pharmacist or doctor; **non-medicines never get one**.
+- **New: desktop AI Agent driving the phone over ADB** (`references/adb-control.md`): when the phone-side quota is used up, download the zip on a computer and hand it to an AI Agent that can run commands; connect the phone via **USB debugging** or **wireless debugging** (`adb pair` / `adb connect`). **The Agent must not hard-calculate coordinates**: prefer `uiautomator dump` node bounds, and only screenshot when the structure cannot be read, reading the whole original image — no eyeballing coordinates and no hard-cropping screenshots to back-calculate them.
+- **Version check adjusted**: every report / task reply ends with one very short line (current · latest · up to date or not); when behind, at most 2 more lines — a one-sentence summary of what changed, a question whether to update, and a Release link. **It only asks and never updates by itself**; the check uses one request to read `VERSION` instead of the release-API "latest" shortcut.
+- **Validation hardened**: `scripts/validate.py` now checks the two new reference files, the prescription notice, the ADB constraints and the version line; `README.md` (zh/en), `docs/portability.md`, `docs/faq.md`, `examples/prompt-examples.md` and `llms.txt` updated in sync.
+- Comparison flow, the medicine gate, platform playbooks, report sections and dual-screen self-checks are **unchanged**.
 
-  | Skill | Kept | Changed |
-  | --- | --- | --- |
-  | `theme-factory` | 10 themes and the showcase PDF as-is | adaptation notice only |
-  | `algorithmic-art` | interaction skeleton and templates | palette and visuals replaced |
-  | `canvas-design` | `SKILL.md` and licence | fonts not bundled |
-  | `web-artifacts-builder` | scripts and component bundle | Windows manual equivalent steps added |
+Install: download `ecommerce-price-hunt-v1.5.2.zip`, hand it to your AI, and say: "帮我安装它到本地目录即可，我要把它添加进来."
 
-- **Not bundled**: `frontend-design` (its method is already covered by the existing bundled skills) and `webapp-testing` (overlaps with the dual-screen self-check in `shot.py`).
-- **Every new skill carries a "bundled adaptation notice"**: wording tuned for a specific Agent host (artifacts, in-conversation display, specific tool names, original branding) is governed by what the current environment can actually do — use an equivalent approach when it cannot, never pretend it worked.
-- **Cross-platform**: ASCII-only paths for new skills, LF line endings for text, binaries untouched; the bash scripts in `web-artifacts-builder` cannot run directly on Windows, so npm / npx manual equivalents are included.
-- **Validation hardened**: `scripts/validate.py` now checks the new skills are present, that each carries its adaptation notice, and that no font directory is bundled.
-- Comparison flow, medicine specialisation, platform playbooks, report spec and self-checks are **unchanged**.
+- GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
+- Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
 
-Install: download `ecommerce-price-hunt-v1.5.1.zip`, hand it to your AI, and say: "帮我安装它到本地目录即可，我要把它添加进来."
-
-- GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
-- Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+[Back to README.md](README.md)

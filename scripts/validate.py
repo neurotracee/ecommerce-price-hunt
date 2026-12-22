@@ -287,6 +287,52 @@ require("拼多多大概率无需" in _skill,
         "SKILL.md 缺少「拼多多默认包邮、无需特意核运费」的平台例外说明")
 require("先把比价任务做完" in _skill, "SKILL.md 缺少「先交付任务、再检查更新」的顺序要求")
 
+# ------------------------------------------- 5b-3. v1.5.2 处方药安全 / ADB 路径 / 版本自检
+for _v in ("references/drug-safety.md", "references/adb-control.md"):
+    require((ROOT / _v).is_file(), f"缺少 v1.5.2 新增规范文件 {_v}")
+if ERRORS:
+    for e in ERRORS:
+        print(f"ERROR  {e}")
+    sys.exit(1)
+_ds = read("references/drug-safety.md")
+_adb = read("references/adb-control.md")
+require("【处方药安全提醒】" in _skill, "SKILL.md 缺少【处方药安全提醒】硬约束")
+require("references/drug-safety.md" in _skill, "SKILL.md 未引用 references/drug-safety.md")
+require("references/adb-control.md" in _skill, "SKILL.md 未引用 references/adb-control.md")
+for _kw in ("处方药", "非处方药", "全球", "抗菌药物耐药", "相对概率", "医师", "药师"):
+    require(_kw in _skill, f"SKILL.md 的处方药安全提醒缺少「{_kw}」")
+require("不是处方药" in _skill and "不启用" in _skill,
+        "SKILL.md 未写明「不是处方药 / 不是药就不套用」")
+require("不要硬算坐标" in _skill or "不要靠肉眼估坐标" in _skill,
+        "SKILL.md 的 ADB 部分缺少「不要硬算坐标 / 不要靠肉眼估坐标」约束")
+require("uiautomator dump" in _skill, "SKILL.md 的 ADB 部分缺少 uiautomator dump（优先读结构）")
+for _kw in ("uiautomator dump", "adb pair", "adb connect", "USB 调试", "无线调试", "FLAG_SECURE"):
+    require(_kw in _adb, f"references/adb-control.md 缺少「{_kw}」")
+for _kw in ("处方药", "非处方药", "全球", "抗菌药物耐药", "相对概率"):
+    require(_kw in _ds, f"references/drug-safety.md 缺少「{_kw}」")
+for _name in ("README.md", "docs/portability.md"):
+    _txt = read(_name)
+    require("USB 调试" in _txt and "无线调试" in _txt,
+            f"{_name} 未说明电脑端 AI Agent 经 USB 调试 / 无线调试（ADB）操作手机")
+    require("uiautomator dump" in _txt, f"{_name} 未提醒优先 uiautomator dump、不要硬算坐标")
+require("处方药安全提醒" in readme, "README.md 缺少处方药安全提醒说明")
+require("prescription" in readme[readme.find("\n# English"):].lower(),
+        "README.md 英文部分缺少处方药安全提醒说明")
+require("USB debugging" in readme and "Wireless debugging" in readme,
+        "README.md 英文部分缺少 USB / 无线调试（ADB）说明")
+# 版本自检（v1.5.2）：一行极短播报、只问不自行更新、不再走发布接口的 latest 捷径
+require("https://gitee.com/api/v5/repos/bio234/ecommerce-price-hunt/releases/latest" not in _skill
+        and "https://api.github.com/repos/neurotracee/ecommerce-price-hunt/releases/latest" not in _skill,
+        "SKILL.md 仍在使用发布接口的 releases/latest 捷径（应扫发布列表、按 tag 前缀取版本最大值）")
+require("发布列表" in _skill and "tag 前缀" in _skill,
+        "SKILL.md 版本自检缺少「扫发布列表、按 tag 前缀取版本最大值」的规则")
+require("不自行更新" in _skill or "绝不自行更新" in _skill,
+        "SKILL.md 版本自检缺少「不自行更新」约束")
+require("是否更新" in _skill and "Release：<https://github.com/neurotracee/ecommerce-price-hunt/releases/tag/" in _skill,
+        "SKILL.md 版本自检缺少「询问是否更新 + Release 链接」")
+require(_skill.count("📌 ecommerce-price-hunt 当前") == 1,
+        "SKILL.md 缺少固定的一行版本播报模板（当前版本 · 最新版本）")
+
 # ------------------------------------------- 5c. license & upstream metadata
 lic = read("LICENSE")
 require(lic.startswith("MIT License"), "LICENSE 不是标准 MIT 文本，平台无法识别许可证")

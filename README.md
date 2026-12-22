@@ -67,10 +67,10 @@
 
 **不用 clone 仓库，不用敲命令，也不用在本页翻上翻下找说明。**
 
-**第 1 步｜直接把压缩包下载下来**（技能安装包 `ecommerce-price-hunt-v1.5.1.zip`）：
+**第 1 步｜直接把压缩包下载下来**（技能安装包 `ecommerce-price-hunt-v1.5.2.zip`）：
 
-- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
-- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+- GitHub：<https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
+- Gitee（国内更快）：<https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
 
 **第 2 步｜把 zip 交给 DSH**：最稳的是把上面下载到的**文件本身**直接拖进对话框，或作为附件上传；也可以把下载链接发给它、让它自己取（见下方说明）。
 
@@ -113,6 +113,7 @@ DSH 会自己解压、把 `ecommerce-price-hunt/` 放进本地技能目录，装
 > - 比价结果仅供个人参考；**不得用于药品广告、价格宣传、诊疗建议，也不得据此发布对外比价榜单**。
 > - 本技能的输出仅供个人参考：**不得用于药品广告、价格宣传、诊疗建议或对外发布的比价榜单**；药品购买与使用请遵医嘱或药师指导。
 > - 闸门三条件：国药准字 + 字母 + 8 位数字；有 OTC 或 RX 标识；剂型与通用名对得上。三者齐全才进表；查不到文号写「未核实」，不编造。
+> - **处方药安全提醒**（v1.5.2 起）：比价照做，但报告与最终回复都会带用药安全提醒（安全风险、长期可能影响、相对概率，并建议咨询医师或药师）；非处方药按需提醒；非药品不套用。提醒仅为信息提示，不构成用药建议。
 
 > 本项目仅提供比价方法，不构成用药、购买或投资建议；价格信息具有时效性，作者不对因使用本项目产生的任何直接或间接损失负责。请遵守各平台用户协议与相关法律法规。
 
@@ -149,6 +150,22 @@ DSH 会自己解压、把 `ecommerce-price-hunt/` 放进本地技能目录，装
 
 Agent 会先判品类（普通商品 / 药品 / 化妆品 / 保健食品 / 医疗器械），再逐平台采集，最后交付 HTML 报告。更多触发话术在 `examples/prompt-examples.md`。
 
+### 两种跑法：手机上的 DSH go，或电脑上的 AI Agent + USB / 无线调试
+
+| 跑法 | 怎么跑 | 什么时候选 |
+| --- | --- | --- |
+| ① DSH go（默认） | 技能装在手机上的 DSH go，用无障碍读屏操作 App | 平时首选 |
+| ② 电脑上的 AI Agent + ADB（v1.5.2 起） | 在电脑上把 zip 交给能执行命令的 AI Agent，手机用 **USB 调试**或**无线调试**连电脑，由 Agent 用 `adb`（Android Debug Bridge，安卓调试桥）操作手机 | **手机端额度用完**；或想用电脑上的 AI 助手 |
+
+第 ② 种的步骤：
+
+1. 电脑上下载 zip，发给电脑上的 AI Agent，对它说同一句「帮我安装它到本地目录即可，我要把它添加进来」。
+2. 手机：设置 → 关于手机 → 连点「版本号」打开开发者选项 → 打开「USB 调试」，用数据线连电脑；或同一 Wi-Fi 下打开「无线调试」用配对码配对（Android 11+）。
+3. 对 Agent 说：用 adb 连上手机，按 `references/adb-control.md` 做比价。登录、验证码、应用锁、支付确认一律交还给你。
+4. **要提醒 Agent 的**：优先用 `uiautomator dump` 读节点文字与 `bounds` 再点；**不要靠肉眼估坐标，也不要对截图硬裁剪反推坐标**——准确率不高还费轮次。只有读不到结构时才截图，用整张原图读。
+
+完整命令、常见坑与清理步骤见 [`references/adb-control.md`](references/adb-control.md)。
+
 ## 手动安装（用 DSH go 时不需要）
 
 只有在换到别的 Agent 宿主、或想自己动手时才需要。DSH go / 具备 `~/.dsh/skills` 约定的宿主：
@@ -166,8 +183,8 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 
 ## 前置条件
 
-1. **运行平台：安卓优先**。本技能主要给 **DSH go / DeepSeek Harness 的手机端**用（无障碍读屏 + 手机浏览器）；Windows / macOS / Linux 桌面**兼容保留**，能用但不是主场景。涉及屏幕视口、截图、路径这类设备相关的判断，一律先按安卓取，取不到再退桌面。
-2. **UI 操作能力**：手机无障碍（或等价的屏幕树 / 截图能力），能点、能滚、能读。
+1. **运行平台：安卓优先**。本技能主要给 **DSH go / DeepSeek Harness 的手机端**用（无障碍读屏 + 手机浏览器）；也支持**电脑上的 AI Agent 经 USB 调试 / 无线调试用 `adb` 操作同一部安卓手机**（见上方「两种跑法」）；Windows / macOS / Linux 桌面**兼容保留**，能用但不是主场景。涉及屏幕视口、截图、路径这类设备相关的判断，一律先按安卓取，取不到再退桌面。
+2. **UI 操作能力**：手机无障碍（或等价的屏幕树 / 截图能力），能点、能滚、能读；走第 ② 种跑法时是 `adb` 可用。
 3. **读图能力**：部分 App 详情页只能用图片渲染，需要能读图的模型。
 4. **HTML 与可视化技能**：已随包内置（`vendor/`），无需另装；只有在 `vendor/` 缺失时才退回按 `references/report-spec.md` 自行实现。
 
@@ -178,8 +195,10 @@ cp -r ecommerce-price-hunt ~/.dsh/skills/
 - 算实付：标价 + 运费 − 券，写明满减 / 首单 / 新人 / 地区门槛；标价最低 ≠ 实付最低。
 - 前 N 名深挖（默认 3）：发货地、默认快递、发货承诺、到货预估，能问客服就问并保留原话。
 - 药品专项：只认「国药准字 + OTC/RX」，默认排除妆字号 / 食字号 / 健字号 / 消字号 / 械字号。
+- **处方药安全提醒**（v1.5.2 起）：目标为处方药时，比价照做，但报告与回复必带用药安全提醒——安全性风险、长期可能影响、相对概率（常见 / 罕见等客观表述），并建议谨慎选择、咨询医师或药师；抗菌药（耐药问题、公共健康）、易滥用或误用的处方药会单独提示；非处方药按需提醒；非药品不套用。**全球适用**：不只用中国大陆规则，按用户所在地 / 收货地的处方药与管制规定说话。
+- **另一条跑法**：电脑上的 AI Agent 经 USB 调试 / 无线调试用 `adb` 操作手机——手机端额度用完也能比价（见「两种跑法」）。
 - 交付报告：单文件 HTML，按**实际设备的安卓手机 + 桌面视口**分别自检——视口尺寸现场探测（安卓优先：`adb shell wm size` + `wm density` 换算逻辑分辨率；取不到再查桌面屏幕；**备用方法**：用跨系统命令查出设备品牌与型号，联网搜它的屏幕参数），不写死任何比例或像素。
-- **版本自检**：每次任务交付后，在结尾追加一行版本状态（当前 / 最新 / 是否落后）；落后时说明差距、用一两句话讲清改了什么，并问你是否一键升级（规则见 `SKILL.md` 末尾）。
+- **版本自检**：每次报告 / 任务回复结尾都追加一行版式极短的版本播报（当前版本 · 最新版本 · 是否最新）；落后时一句话说改了什么、问你要不要更新并附 Release 链接——**只问不自行更新**（规则见 `SKILL.md` 末尾）。
 
 ## 目录结构
 
@@ -196,6 +215,8 @@ ecommerce-price-hunt/
 ├── references/
 │   ├── platform-playbooks.md      # 各平台入口 / 排序 / 标签位置 / 已知坑
 │   ├── screen-reading.md          # 读屏快路、坑与对策、误点防护、数据落地格式
+│   ├── adb-control.md             # 电脑 AI Agent 经 USB / 无线调试用 adb 操作手机（v1.5.2）
+│   ├── drug-safety.md             # 处方药 / 非处方药安全提醒规范（v1.5.2）
 │   ├── pricing-method.md          # 单价换算、实付公式、券门槛、风险标记
 │   └── report-spec.md             # 报告 10 章节、视口探测、自检清单
 ├── vendor/                        # 随包内置的可视化 / HTML 技能（写报告前必读）
@@ -254,9 +275,9 @@ ecommerce-price-hunt/
 
 ## Release 与版本
 
-每个版本都会发布一个**可直接放进技能目录的 zip**，并在 Release 正文里重复作者声明、授权规范与完整免责声明。Gitee 镜像仓库同步发布。版本号遵循语义化版本，`SKILL.md` 的行为变更会写进 `CHANGELOG.md`。
+每个版本都会发布一个**可直接放进技能目录的 zip**；Release 正文只写这一版改了什么，作者声明、授权规范与完整免责声明以本文件为准。Gitee 镜像仓库同步发布。版本号遵循语义化版本，`SKILL.md` 的行为变更会写进 `CHANGELOG.md`。
 
-装好之后，技能会**自己在每次任务结尾报告版本**（当前版本 · 远端最新 · 是否最新）；如果落后，会顺带说明差距与主要改动，并问你要不要升级——**检查永远放在任务做完之后**，不会占用比价本身的时间与 token。
+装好之后，技能会**自己在每次报告 / 任务回复结尾报告版本**（当前版本 · 最新版本 · 是否最新），用字极短；如果落后，一句话说明改了什么，并问你要不要更新、附上 Release 链接——**只询问，不会自行更新**；检查永远放在任务做完之后，不会占用比价本身的时间与 token。
 
 ## 贡献
 
@@ -369,9 +390,9 @@ Full terms, copy-paste attribution blocks and "where the notice counts": see [`N
 
 **No cloning, no terminal commands, no jumping up and down this page.**
 
-1. **Download the zip** (`ecommerce-price-hunt-v1.5.1.zip`):
-   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
-   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.1/ecommerce-price-hunt-v1.5.1.zip>
+1. **Download the zip** (`ecommerce-price-hunt-v1.5.2.zip`):
+   - GitHub: <https://github.com/neurotracee/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
+   - Gitee (faster in mainland China): <https://gitee.com/bio234/ecommerce-price-hunt/releases/download/v1.5.2/ecommerce-price-hunt-v1.5.2.zip>
 2. **Hand the zip to DSH** — the safest route is to drag the **file** you just downloaded into the chat, or attach it; alternatively paste the download link and let it fetch the file (see the note below).
    > 💡 **Both routes work: downloading by hand is the safer bet, pasting the link is worth a try.**
    > - **Recommended:** download the zip yourself and send the **file** (drag it in, or attach it).
@@ -400,6 +421,7 @@ Full terms, copy-paste attribution blocks and "where the notice counts": see [`N
 > - Results are **for personal reference only**; **they must not be used for medicine advertising, price promotion, diagnostic or treatment advice, or for publishing public price-comparison rankings**.
 > - Purchasing and using medicines must follow a physician's or pharmacist's guidance.
 > - Gate: an NMPA approval number (国药准字 + letter + 8 digits), an OTC/RX marking, and a dosage form matching the generic name — all three must be present; unverifiable approval numbers are recorded as "unverified", never invented.
+> - **Prescription-medicine safety notice** (since v1.5.2): the price comparison proceeds as usual, but the report and the final reply always carry a medication-safety notice (safety risks, possible long-term effects, relative probability, and advice to consult a physician or pharmacist). OTC medicines get a notice on demand; non-medicines never get one. The notice is information only and is not medical advice.
 
 > This project provides a method only. It is not medical, purchasing or investment advice. Prices are time-sensitive; the author accepts no liability for any loss arising from its use. Comply with each platform's terms of service and applicable law.
 
@@ -409,7 +431,9 @@ Full terms, copy-paste attribution blocks and "where the notice counts": see [`N
 
 A **methodology for AI Agents**: using accessibility-based screen reading on a phone or browser, an Agent visits each platform, records the real out-of-pocket price, shipping origin and delivery estimate, then produces a single-file HTML report self-checked on two viewports (phone + laptop) measured from the user's real device, never from hard-coded pixel sizes.
 
-**Platform: Android first.** This Skill is primarily built for the Android side of DSH go / DeepSeek Harness (accessibility screen reading + the phone browser). Windows / macOS / Linux are **kept as compatible fallbacks** — they work, but they are not the main scenario. Anything device-dependent (viewports, screenshots, paths) is resolved Android-first, desktop second. **Fallback method**: when the probing commands fail, query the device brand and model with cross-platform commands (Android `getprop ro.product.brand`/`ro.product.model`, Windows `wmic csproduct get vendor,name`, macOS `system_profiler SPHardwareDataType`, Linux `cat /sys/class/dmi/id/product_name`), then look up that model's screen specs online.
+**Platform: Android first.** This Skill is primarily built for the Android side of DSH go / DeepSeek Harness (accessibility screen reading + the phone browser). **Second route (since v1.5.2):** a desktop AI Agent drives the same Android phone through `adb` over USB debugging or wireless debugging — see "Two ways to run it" above and `references/adb-control.md`; it should read `uiautomator dump` node bounds rather than eyeballing or hard-cropping coordinates. Windows / macOS / Linux are **kept as compatible fallbacks** — they work, but they are not the main scenario. Anything device-dependent (viewports, screenshots, paths) is resolved Android-first, desktop second. **Fallback method**: when the probing commands fail, query the device brand and model with cross-platform commands (Android `getprop ro.product.brand`/`ro.product.model`, Windows `wmic csproduct get vendor,name`, macOS `system_profiler SPHardwareDataType`, Linux `cat /sys/class/dmi/id/product_name`), then look up that model's screen specs online.
+
+**Prescription-medicine safety notice (since v1.5.2):** when the target is a prescription-only medicine, the comparison still runs, but the report and the final reply always carry a medication-safety notice — safety risks, possible long-term effects, relative probability (common / rare, stated objectively), and advice to choose carefully and consult a physician or pharmacist. Antibiotics (resistance and public-health impact) and abuse- or misuse-prone prescription medicines get a separate note; OTC medicines get a notice on demand; non-medicines never get one. It applies **worldwide** — local prescription and controlled-substance rules of the user's country or delivery region, not mainland China only.
 
 It is **not** a crawler library, **not** a price API, **not** an automation script. There is no price-collection code in this repository and there never will be.
 
@@ -431,6 +455,22 @@ In short: **turn known pitfalls into gates, repeated work into templates, and lo
 ## After installing
 
 Say: *"Run a cross-platform price comparison for ⟨brand + product + spec⟩, give me an HTML report, my delivery address is in ⟨city⟩."* More trigger phrases are in `examples/prompt-examples.md`.
+
+### Two ways to run it: DSH go on the phone, or a desktop AI Agent over USB / wireless debugging (ADB)
+
+| Route | How it runs | When to pick it |
+| --- | --- | --- |
+| ① DSH go (default) | The Skill lives in DSH go on the phone and uses accessibility screen reading | The usual choice |
+| ② Desktop AI Agent + ADB (since v1.5.2) | Hand the zip to a desktop AI Agent that can run commands; the phone is connected via **USB debugging** or **wireless debugging**, and the Agent drives it with `adb` (Android Debug Bridge) | **Phone-side quota is used up**; or you want to use an AI assistant on the computer |
+
+Route ② in steps:
+
+1. Download the zip on the computer, hand it to the desktop AI Agent, and say the same line: "帮我安装它到本地目录即可，我要把它添加进来."
+2. On the phone: Settings → About phone → tap "Build number" repeatedly to enable Developer options → turn on **USB debugging** and connect via cable; or, on the same Wi-Fi, turn on **Wireless debugging** and pair with the pairing code (Android 11+).
+3. Tell the Agent: connect to the phone with adb and run the comparison per `references/adb-control.md`. Login, CAPTCHAs, app locks and payment confirmation always go back to you.
+4. **Worth telling the Agent**: prefer `uiautomator dump` to read node text and `bounds` and then tap; **do not eyeball coordinates and do not hard-crop screenshots to back-calculate coordinates** — it is less accurate and burns extra rounds. Screenshot only when the structure cannot be read, and read the whole original image.
+
+Full commands, pitfalls and cleanup are in [`references/adb-control.md`](references/adb-control.md).
 
 ## Manual install (not needed with DSH go)
 
@@ -456,7 +496,7 @@ SKILL.md                     entry point: category gate, collection flow, pricin
 LICENSE                      MIT — code and templates
 LICENSE-DOCS.md              CC BY-SA 4.0 — documentation and prompts (full legal text)
 NOTICE.md                    license & attribution rules, DSH go provenance
-references/*.md              on-demand playbooks (platforms, screen reading, pricing math, report spec)
+references/*.md              on-demand playbooks (platforms, screen reading, adb-control, drug-safety, pricing math, report spec)
 assets/report-skeleton.html  section skeleton only; all sample numbers are fictional
 vendor/                      bundled visualisation / HTML skills (must be read before writing the report)
 docs/ examples/ scripts/     design notes, usage examples, validation / packaging / publishing
@@ -488,9 +528,9 @@ This Skill only compares the **out-of-pocket price of one target item across mul
 
 ## Releases
 
-Each release ships a ready-to-install zip and repeats the author statement, the license & attribution rules and the full disclaimer in its notes. Mirrored on Gitee. See [CHANGELOG.md](CHANGELOG.md).
+Each release ships a ready-to-install zip; the release notes only list what changed in that version, while the author statement, license & attribution rules and full disclaimer live in this README. Mirrored on Gitee. See [CHANGELOG.md](CHANGELOG.md).
 
-Once installed, the Skill reports its own version at the end of every task (current · latest · up to date or not). If it is behind, it states the gap and a one-or-two-sentence summary of what changed, then asks whether to upgrade — **the check always runs after the task is delivered**, so it never eats the time or tokens spent on the comparison itself.
+Once installed, the Skill reports its own version at the end of every report / task reply (current · latest · up to date or not), in very few words. If it is behind, it sums up the change in one sentence and asks whether to update, with a link to the Release — **it only asks and never updates by itself**; the check always runs after the task is delivered, so it never eats the time or tokens spent on the comparison itself.
 
 ## Contributing
 
